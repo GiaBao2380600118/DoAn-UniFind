@@ -32,6 +32,39 @@ export const CreateItemPage: React.FC = () => {
   const [locations, setLocations] = useState<Location[]>([]);
   const [submitting, setSubmitting] = useState(false);
 
+  // AI Analysis State
+  const [analyzing, setAnalyzing] = useState(false);
+  const [aiAnalysis, setAiAnalysis] = useState<{
+    suggestedCategoryName: string;
+    color: string;
+    brand: string;
+    material: string;
+    keywords: string[];
+    summary: string;
+  } | null>(null);
+
+  const handleAiAnalyze = async () => {
+    if (!title.trim() && !description.trim()) {
+      alert('Vui lòng nhập tiêu đề hoặc mô tả đồ vật trước khi phân tích AI.');
+      return;
+    }
+    setAnalyzing(true);
+    try {
+      const res = await api.post('/items/analyze', {
+        title: title.trim(),
+        description: description.trim(),
+      });
+      setAiAnalysis(res.data);
+      if (res.data.suggestedCategoryID) {
+        setCategoryID(res.data.suggestedCategoryID);
+      }
+    } catch {
+      alert('Không thể phân tích đồ vật lúc này.');
+    } finally {
+      setAnalyzing(false);
+    }
+  };
+
   useEffect(() => {
     if (!isAuthenticated) {
       navigate('/login');
@@ -224,9 +257,20 @@ export const CreateItemPage: React.FC = () => {
 
         {/* Public Description */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700">
-            Mô tả công khai <span className="text-rose-500">*</span>
-          </label>
+          <div className="flex items-center justify-between">
+            <label className="text-xs font-bold text-slate-700">
+              Mô tả công khai <span className="text-rose-500">*</span>
+            </label>
+            <button
+              type="button"
+              onClick={handleAiAnalyze}
+              disabled={analyzing}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-[11px] font-semibold shadow-sm transition disabled:opacity-50"
+            >
+              {analyzing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+              {analyzing ? 'Đang phân tích...' : 'AI Phân tích thuộc tính'}
+            </button>
+          </div>
           <textarea
             required
             rows={3}
@@ -236,6 +280,44 @@ export const CreateItemPage: React.FC = () => {
             className="w-full text-sm p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
           />
         </div>
+
+        {/* AI Extracted Attributes Card */}
+        {aiAnalysis && (
+          <div className="p-4 bg-violet-50/80 border border-violet-200 rounded-2xl space-y-2.5">
+            <div className="flex items-center gap-2 text-violet-900 font-bold text-xs">
+              <Sparkles className="w-4 h-4 text-violet-600" />
+              <span>Kết quả AI phân tích thuộc tính đồ vật:</span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div className="bg-white p-2.5 rounded-xl border border-violet-100">
+                <div className="text-[10px] text-slate-400 font-semibold">Danh mục gợi ý</div>
+                <div className="font-bold text-violet-700 truncate">{aiAnalysis.suggestedCategoryName}</div>
+              </div>
+              <div className="bg-white p-2.5 rounded-xl border border-violet-100">
+                <div className="text-[10px] text-slate-400 font-semibold">Màu sắc</div>
+                <div className="font-bold text-slate-800 capitalize">{aiAnalysis.color}</div>
+              </div>
+              <div className="bg-white p-2.5 rounded-xl border border-violet-100">
+                <div className="text-[10px] text-slate-400 font-semibold">Thương hiệu</div>
+                <div className="font-bold text-slate-800">{aiAnalysis.brand}</div>
+              </div>
+              <div className="bg-white p-2.5 rounded-xl border border-violet-100">
+                <div className="text-[10px] text-slate-400 font-semibold">Chất liệu</div>
+                <div className="font-bold text-slate-800 capitalize">{aiAnalysis.material}</div>
+              </div>
+            </div>
+            {aiAnalysis.keywords.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="text-[11px] font-semibold text-violet-800">Từ khóa:</span>
+                {aiAnalysis.keywords.map((kw, i) => (
+                  <span key={i} className="px-2 py-0.5 bg-white border border-violet-200 rounded-full text-[10px] font-medium text-violet-700">
+                    #{kw}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Private Description (Bảo mật) */}
         <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-2">

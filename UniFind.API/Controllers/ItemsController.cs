@@ -106,6 +106,27 @@ namespace UniFind.API.Controllers
         }
 
         /// <summary>
+        /// AI LLM phân tích mô tả đồ vật -> trích xuất thuộc tính (màu sắc, thương hiệu, danh mục, từ khóa)
+        /// </summary>
+        [HttpPost("analyze")]
+        [Authorize]
+        public async Task<IActionResult> AnalyzeItem([FromBody] AnalyzeItemRequestDto dto)
+        {
+            var result = await _itemService.AnalyzeItemWithAiAsync(dto);
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// Gợi ý các bài đăng khớp nhau (AI / Smart Match giữa đồ mất và đồ nhặt được)
+        /// </summary>
+        [HttpGet("{id}/matches")]
+        public async Task<IActionResult> GetSmartMatches(int id)
+        {
+            var matches = await _itemService.GetSmartMatchesAsync(id);
+            return Ok(matches);
+        }
+
+        /// <summary>
         /// Lấy toàn bộ danh mục đồ vật
         /// </summary>
         [HttpGet("categories")]

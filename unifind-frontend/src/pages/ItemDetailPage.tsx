@@ -26,6 +26,42 @@ export const ItemDetailPage: React.FC = () => {
 
   // Claims list (if owner or staff)
   const [itemClaims, setItemClaims] = useState<Claim[]>([]);
+  const [reviewingClaimId, setReviewingClaimId] = useState<number | null>(null);
+
+  // AI Smart Matches
+  const [smartMatches, setSmartMatches] = useState<{
+    item: Item;
+    matchScore: number;
+    matchReasons: string[];
+  }[]>([]);
+
+  const handleReviewClaim = async (claimId: number, status: 'Approved' | 'Rejected') => {
+    const note = status === 'Approved'
+      ? window.prompt('Nhập ghi chú xác nhận (không bắt buộc):', 'Thông tin đối chiếu trùng khớp, đồng ý trao trả.')
+      : window.prompt('Nhập lý do từ chối (không bắt buộc):', 'Thông tin đối chiếu chưa chính xác.');
+
+    if (note === null) return; // Người dùng bấm Cancel
+
+    setReviewingClaimId(claimId);
+    try {
+      await api.put(`/claims/${claimId}/review`, {
+        status,
+        reviewNote: note.trim() || undefined,
+      });
+      setItemClaims((prev) =>
+        prev.map((c) =>
+          c.claimID === claimId
+            ? { ...c, status, reviewNote: note.trim() || undefined }
+            : c
+        )
+      );
+      alert(status === 'Approved' ? 'Đã xác nhận yêu cầu thành công!' : 'Đã từ chối yêu cầu.');
+    } catch (err: any) {
+      alert(err.response?.data?.message || 'Có lỗi xảy ra khi xử lý yêu cầu.');
+    } finally {
+      setReviewingClaimId(null);
+    }
+  };
 
   useEffect(() => {
     const fetchItem = async () => {
@@ -38,6 +74,14 @@ export const ItemDetailPage: React.FC = () => {
         if (isAuthenticated && (res.data.userID === user?.userID || isAdminOrStaff)) {
           const claimsRes = await api.get<Claim[]>(`/claims/item/${id}`);
           setItemClaims(claimsRes.data);
+        }
+
+        // Lấy danh sách gợi ý khớp đồ vật thông minh (AI Smart Match)
+        try {
+          const matchRes = await api.get(`/items/${id}/matches`);
+          setSmartMatches(matchRes.data || []);
+        } catch {
+          // ignore
         }
       } catch (err: any) {
         setError('Không thể tìm thấy thông tin bài đăng hoặc bài đăng đã bị gỡ.');
@@ -254,6 +298,52 @@ export const ItemDetailPage: React.FC = () => {
         </div>
       </div>
 
+      {/* AI Smart Matches Section */}
+      {smartMatches.length > 0 && (
+        <div className="bg-gradient-to-br from-violet-50/80 to-indigo-50/80 rounded-3xl border border-violet-200 p-6 md:p-8 space-y-4 shadow-sm">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-violet-950 flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-violet-600" />
+              Gợi ý khớp đồ vật thông minh (AI Smart Match)
+            </h2>
+            <span className="text-xs font-semibold text-violet-700 bg-white px-3 py-1 rounded-full border border-violet-200">
+              Tìm thấy {smartMatches.length} bài đăng tương đồng
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {smartMatches.map((m) => (
+              <Link
+                key={m.item.itemID}
+                to={`/items/${m.item.itemID}`}
+                className="bg-white rounded-2xl border border-violet-100 p-4 hover:shadow-md transition flex flex-col justify-between space-y-3"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                      m.item.itemType === 'Found' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+                    }`}>
+                      {m.item.itemType === 'Found' ? 'Đồ nhặt được' : 'Đồ bị mất'}
+                    </span>
+                    <span className="text-xs font-extrabold text-violet-700 bg-violet-100 px-2.5 py-0.5 rounded-full">
+                      {m.matchScore}% Khớp
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-sm text-slate-900 line-clamp-1">{m.item.title}</h3>
+                  <p className="text-xs text-slate-500 line-clamp-2">{m.item.description}</p>
+                </div>
+                <div className="pt-2 border-t border-slate-100 flex flex-wrap gap-1.5">
+                  {m.matchReasons.map((reason, idx) => (
+                    <span key={idx} className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-medium">
+                      ✓ {reason}
+                    </span>
+                  ))}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Claims List for Owner or Staff */}
       {(isOwner || isAdminOrStaff) && itemClaims.length > 0 && (
         <div className="bg-white rounded-3xl border border-slate-200 p-6 md:p-8 space-y-4">
@@ -281,6 +371,31 @@ export const ItemDetailPage: React.FC = () => {
                 {claim.contactPhone && (
                   <div className="text-xs text-slate-500">
                     SĐT liên hệ: <strong>{claim.contactPhone}</strong>
+                  </div>
+                )}
+                {claim.reviewNote && (
+                  <div className="text-xs text-indigo-700 bg-indigo-50 p-2.5 rounded-xl font-medium">
+                    <strong>Ghi chú xử lý:</strong> {claim.reviewNote}
+                  </div>
+                )}
+                {claim.status === 'Pending' && (
+                  <div className="flex items-center gap-2 pt-2">
+                    <button
+                      type="button"
+                      disabled={reviewingClaimId === claim.claimID}
+                      onClick={() => handleReviewClaim(claim.claimID, 'Approved')}
+                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition disabled:opacity-50"
+                    >
+                      {reviewingClaimId === claim.claimID ? 'Đang xử lý...' : 'Xác nhận (Chấp thuận)'}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={reviewingClaimId === claim.claimID}
+                      onClick={() => handleReviewClaim(claim.claimID, 'Rejected')}
+                      className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition disabled:opacity-50"
+                    >
+                      Từ chối
+                    </button>
                   </div>
                 )}
               </div>

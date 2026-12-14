@@ -10,6 +10,8 @@ namespace UniFind.API.Services.Interfaces
         Task<ItemDto> CreateItemAsync(CreateItemDto dto, int userId);
         Task<bool> UpdateItemStatusAsync(int itemId, string newStatus, int changedByUserId, string? reason);
         Task<List<ItemDto>> GetMyItemsAsync(int userId);
+        Task<List<MatchedItemDto>> GetSmartMatchesAsync(int itemId);
+        Task<ItemAnalysisResultDto> AnalyzeItemWithAiAsync(AnalyzeItemRequestDto request);
         Task<List<Category>> GetCategoriesAsync();
         Task<List<Location>> GetLocationsAsync();
     }

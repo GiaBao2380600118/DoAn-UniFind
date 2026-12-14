@@ -83,5 +83,29 @@ namespace UniFind.API.DTOs.Items
         public int PageSize { get; set; }
         public int TotalPages => (int)Math.Ceiling((double)TotalCount / PageSize);
     }
+
+    public class MatchedItemDto
+    {
+        public ItemDto Item { get; set; } = new ItemDto();
+        public int MatchScore { get; set; } // 0 - 100
+        public List<string> MatchReasons { get; set; } = new List<string>();
+    }
+
+    public class AnalyzeItemRequestDto
+    {
+        public string Title { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+    }
+
+    public class ItemAnalysisResultDto
+    {
+        public int? SuggestedCategoryID { get; set; }
+        public string SuggestedCategoryName { get; set; } = string.Empty;
+        public string Color { get; set; } = string.Empty;
+        public string Brand { get; set; } = string.Empty;
+        public string Material { get; set; } = string.Empty;
+        public List<string> Keywords { get; set; } = new List<string>();
+        public string Summary { get; set; } = string.Empty;
+    }
 }
 

@@ -238,6 +238,191 @@ namespace UniFind.API.Services.Implementations
                 .ToListAsync();
         }
 
+        public async Task<List<MatchedItemDto>> GetSmartMatchesAsync(int itemId)
+        {
+            var source = await _context.Items
+                .Include(i => i.Category)
+                .Include(i => i.Location)
+                .FirstOrDefaultAsync(i => i.ItemID == itemId);
+
+            if (source == null) return new List<MatchedItemDto>();
+
+            var targetType = source.ItemType == "Lost" ? "Found" : "Lost";
+
+            var candidates = await _context.Items
+                .Include(i => i.User)
+                .Include(i => i.Category)
+                .Include(i => i.Location)
+                .Include(i => i.Images)
+                .Where(i => i.ItemID != itemId
+                            && i.ItemType == targetType
+                            && (i.Status == "Approved_Searching" || i.Status == "VerifyingClaim"))
+                .ToListAsync();
+
+            var sourceTokens = ExtractKeywords($"{source.Title} {source.Description}");
+            var results = new List<MatchedItemDto>();
+
+            foreach (var c in candidates)
+            {
+                int score = 0;
+                var reasons = new List<string>();
+
+                // 1. Category match (+35)
+                if (c.CategoryID == source.CategoryID)
+                {
+                    score += 35;
+                    reasons.Add($"Cùng danh mục: {c.Category?.CategoryName}");
+                }
+
+                // 2. Location match (+25 exact, +15 same building)
+                if (c.LocationID == source.LocationID)
+                {
+                    score += 25;
+                    reasons.Add($"Cùng khu vực: {c.Location?.AreaName}");
+                }
+                else if (c.Location != null && source.Location != null && c.Location.Building == source.Location.Building)
+                {
+                    score += 15;
+                    reasons.Add($"Cùng tòa nhà: {c.Location.Building}");
+                }
+
+                // 3. Semantic keyword overlap (+up to 30)
+                var candidateTokens = ExtractKeywords($"{c.Title} {c.Description}");
+                var commonTokens = sourceTokens.Intersect(candidateTokens).ToList();
+                if (commonTokens.Count > 0)
+                {
+                    int kwScore = Math.Min(30, commonTokens.Count * 8);
+                    score += kwScore;
+                    reasons.Add($"Trùng từ khóa: {string.Join(", ", commonTokens.Take(5))}");
+                }
+
+                // 4. Time proximity (+up to 10)
+                var daysDiff = Math.Abs((c.LostFoundDate - source.LostFoundDate).TotalDays);
+                if (daysDiff <= 1)
+                {
+                    score += 10;
+                    reasons.Add("Thời gian mất/nhặt gần nhau (trong 24h)");
+                }
+                else if (daysDiff <= 7)
+                {
+                    score += 5;
+                    reasons.Add("Thời gian trong cùng tuần");
+                }
+
+                if (score >= 25)
+                {
+                    results.Add(new MatchedItemDto
+                    {
+                        MatchScore = Math.Min(99, score),
+                        MatchReasons = reasons,
+                        Item = new ItemDto
+                        {
+                            ItemID = c.ItemID,
+                            Title = c.Title,
+                            Description = c.Description,
+                            ItemType = c.ItemType,
+                            LostFoundDate = c.LostFoundDate,
+                            Status = c.Status,
+                            CustodyType = c.CustodyType,
+                            CurrentStorageLocation = c.CurrentStorageLocation,
+                            CreatedAt = c.CreatedAt,
+                            UserID = c.UserID,
+                            UserFullName = c.User?.FullName ?? string.Empty,
+                            CategoryID = c.CategoryID,
+                            CategoryName = c.Category?.CategoryName ?? string.Empty,
+                            LocationID = c.LocationID,
+                            LocationName = c.Location != null ? $"{c.Location.Building} - {c.Location.AreaName}" : string.Empty,
+                            ImageUrls = c.Images.Select(img => img.ImageUrl).ToList()
+                        }
+                    });
+                }
+            }
+
+            return results.OrderByDescending(r => r.MatchScore).Take(5).ToList();
+        }
+
+        public async Task<ItemAnalysisResultDto> AnalyzeItemWithAiAsync(AnalyzeItemRequestDto request)
+        {
+            var text = $"{request.Title} {request.Description}".ToLower();
+            var categories = await _context.Categories.Where(c => c.IsActive).ToListAsync();
+
+            // 1. Detect Category
+            int? suggestedCatId = null;
+            string suggestedCatName = "Khác";
+            var catRules = new Dictionary<string[], string>
+            {
+                { new[] { "ví", "bóp", "tiền" }, "Ví tiền" },
+                { new[] { "thẻ", "cccd", "cmnd", "giấy tờ", "bằng lái", "atm" }, "Giấy tờ" },
+                { new[] { "laptop", "điện thoại", "iphone", "samsung", "ipad", "máy tính bảng", "macbook", "dell", "asus" }, "Thiết bị điện tử" },
+                { new[] { "tai nghe", "airpods", "sạc", "chuột", "usb", "cáp", "loa" }, "Tai nghe" },
+                { new[] { "balo", "túi", "cặp", "túi xách" }, "Balo" },
+                { new[] { "chìa khóa", "khóa", "thẻ xe" }, "Chìa khóa" },
+                { new[] { "áo", "mũ", "nón", "găng tay", "áo khoác" }, "Áo khoác" },
+                { new[] { "sách", "giáo trình", "vở", "casio", "máy tính cầm tay", "bút" }, "Sách" }
+            };
+
+            foreach (var rule in catRules)
+            {
+                if (rule.Key.Any(k => text.Contains(k)))
+                {
+                    var matchedCat = categories.FirstOrDefault(c => c.CategoryName.ToLower().Contains(rule.Value.ToLower()));
+                    if (matchedCat != null)
+                    {
+                        suggestedCatId = matchedCat.CategoryID;
+                        suggestedCatName = matchedCat.CategoryName;
+                        break;
+                    }
+                }
+            }
+
+            // 2. Detect Color
+            var colors = new[] { "đen", "trắng", "nâu", "xanh dương", "xanh lá", "xanh", "đỏ", "vàng", "hồng", "tím", "xám", "bạc", "cam" };
+            var foundColors = colors.Where(c => text.Contains(c)).Distinct().ToList();
+            string colorStr = foundColors.Count > 0 ? string.Join(", ", foundColors) : "Chưa xác định";
+
+            // 3. Detect Brand
+            var brands = new[] { "apple", "iphone", "airpods", "macbook", "samsung", "sony", "casio", "dell", "asus", "hp", "lenovo", "xiaomi", "oppo", "logitech", "gucci", "lv", "nike", "adidas" };
+            var foundBrands = brands.Where(b => text.Contains(b)).Select(b => char.ToUpper(b[0]) + b.Substring(1)).Distinct().ToList();
+            string brandStr = foundBrands.Count > 0 ? string.Join(", ", foundBrands) : "Không rõ";
+
+            // 4. Detect Material
+            var materials = new[] { "da", "vải", "nhựa", "kim loại", "inox", "nhôm", "kính", "silicon", "gỗ" };
+            var foundMaterials = materials.Where(m => text.Contains($" {m}") || text.StartsWith(m)).Distinct().ToList();
+            string materialStr = foundMaterials.Count > 0 ? string.Join(", ", foundMaterials) : "Thông thường";
+
+            // 5. Keywords
+            var keywords = ExtractKeywords(text).Take(8).ToList();
+
+            return new ItemAnalysisResultDto
+            {
+                SuggestedCategoryID = suggestedCatId,
+                SuggestedCategoryName = suggestedCatName,
+                Color = colorStr,
+                Brand = brandStr,
+                Material = materialStr,
+                Keywords = keywords,
+                Summary = $"Đồ vật thuộc nhóm '{suggestedCatName}', màu {colorStr}, thương hiệu {brandStr}, chất liệu {materialStr}."
+            };
+        }
+
+        private static HashSet<string> ExtractKeywords(string input)
+        {
+            var stopWords = new HashSet<string>
+            {
+                "tôi", "mình", "em", "có", "bị", "mất", "rơi", "nhặt", "được", "tại", "ở", "trong", "ngoài",
+                "của", "và", "là", "một", "chiếc", "cái", "này", "đó", "khi", "lúc", "ngày", "hôm", "qua", "nay",
+                "với", "cho", "xin", "lại", "ạ", "nhé", "về", "trên", "dưới", "bên", "khu", "vực", "phòng"
+            };
+
+            var separators = new[] { ' ', ',', '.', '!', '?', ';', ':', '-', '(', ')', '/', '\n', '\r', '\t' };
+            var tokens = input.ToLower()
+                .Split(separators, StringSplitOptions.RemoveEmptyEntries)
+                .Where(t => t.Length >= 2 && !stopWords.Contains(t))
+                .ToHashSet();
+
+            return tokens;
+        }
+
         public async Task<List<Category>> GetCategoriesAsync()
         {
             return await _context.Categories.Where(c => c.IsActive).ToListAsync();
