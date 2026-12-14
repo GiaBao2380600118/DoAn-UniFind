@@ -127,6 +127,54 @@ namespace UniFind.API.Controllers
         }
 
         /// <summary>
+        /// Báo cáo bài đăng vi phạm / tin giả
+        /// </summary>
+        [HttpPost("{id}/report")]
+        [Authorize]
+        public async Task<IActionResult> ReportItem(int id, [FromBody] ReportItemDto dto, [FromServices] UniFind.API.Data.UniFindDbContext context)
+        {
+            var (userId, _) = GetCurrentUserContext();
+            if (!userId.HasValue) return Unauthorized();
+            if (string.IsNullOrWhiteSpace(dto.Reason)) return BadRequest(new { message = "Vui lòng nhập lý do báo cáo." });
+
+            context.Reports.Add(new UniFind.API.Models.Entities.Report
+            {
+                ReporterID = userId.Value,
+                ItemID = id,
+                Reason = dto.Reason.Trim(),
+                Status = "Pending",
+                CreatedAt = DateTime.UtcNow
+            });
+            await context.SaveChangesAsync();
+            return Ok(new { message = "Đã gửi báo cáo vi phạm tới Quản trị viên." });
+        }
+
+        /// <summary>
+        /// Bảng xếp hạng Người Tốt Việc Tốt (Top người nhặt được đồ)
+        /// </summary>
+        [HttpGet("heroes")]
+        public async Task<IActionResult> GetCampusHeroes([FromServices] UniFind.API.Data.UniFindDbContext context)
+        {
+            var heroes = await context.Items
+                .Where(i => i.ItemType == "Found" && i.User != null)
+                .GroupBy(i => new { i.UserID, i.User!.FullName, i.User.StudentStaffId })
+                .Select(g => new
+                {
+                    g.Key.UserID,
+                    g.Key.FullName,
+                    g.Key.StudentStaffId,
+                    FoundCount = g.Count(),
+                    ReturnedCount = g.Count(x => x.Status == "Returned_HandedOver")
+                })
+                .OrderByDescending(x => x.ReturnedCount)
+                .ThenByDescending(x => x.FoundCount)
+                .Take(5)
+                .ToListAsync();
+
+            return Ok(heroes);
+        }
+
+        /// <summary>
         /// Lấy toàn bộ danh mục đồ vật
         /// </summary>
         [HttpGet("categories")]
@@ -151,6 +199,11 @@ namespace UniFind.API.Controllers
     {
         public string Status { get; set; } = string.Empty;
         public string? Reason { get; set; }
+    }
+
+    public class ReportItemDto
+    {
+        public string Reason { get; set; } = string.Empty;
     }
 }
 

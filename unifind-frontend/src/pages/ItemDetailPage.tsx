@@ -302,12 +302,30 @@ export const ItemDetailPage: React.FC = () => {
                 alt="QR Code"
                 className="w-16 h-16 rounded-xl border border-slate-200 bg-white p-1 shrink-0"
               />
-              <div className="space-y-1">
+              <div className="space-y-1 flex-1">
                 <div className="text-xs font-bold text-slate-800">Mã QR Tra cứu & Bàn giao nhanh</div>
                 <p className="text-[11px] text-slate-500 leading-relaxed">
                   Quét mã QR bằng điện thoại để mở nhanh bài đăng này hoặc dùng đối chiếu khi bàn giao tại văn phòng trường.
                 </p>
               </div>
+              {isAuthenticated && !isOwner && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const reason = window.prompt('Nhập lý do báo cáo bài đăng vi phạm / tin giả:');
+                    if (!reason || !reason.trim()) return;
+                    try {
+                      await api.post(`/items/${item.itemID}/report`, { reason: reason.trim() });
+                      alert('Đã gửi báo cáo vi phạm tới Quản trị viên!');
+                    } catch {
+                      alert('Không thể gửi báo cáo lúc này.');
+                    }
+                  }}
+                  className="px-3 py-1.5 text-[11px] font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-xl transition shrink-0"
+                >
+                  🚨 Báo cáo
+                </button>
+              )}
             </div>
           </div>
         </div>

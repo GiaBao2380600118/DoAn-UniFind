@@ -9,6 +9,7 @@ export const HomePage: React.FC = () => {
   const [items, setItems] = useState<Item[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [locations, setLocations] = useState<Location[]>([]);
+  const [heroes, setHeroes] = useState<{ userID: number; fullName: string; studentStaffId?: string; foundCount: number; returnedCount: number }[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   // Filters
@@ -41,12 +42,14 @@ export const HomePage: React.FC = () => {
   useEffect(() => {
     const fetchMasterData = async () => {
       try {
-        const [catRes, locRes] = await Promise.all([
+        const [catRes, locRes, heroRes] = await Promise.all([
           api.get<Category[]>('/items/categories'),
           api.get<Location[]>('/items/locations'),
+          api.get('/items/heroes'),
         ]);
         setCategories(catRes.data);
         setLocations(locRes.data);
+        setHeroes(heroRes.data || []);
       } catch (err) {
         console.error('Error fetching master data', err);
       }
@@ -336,6 +339,38 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Campus Heroes Leaderboard */}
+      {heroes.length > 0 && (
+        <section className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-3xl border border-amber-200/80 p-6 sm:p-8 space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-lg sm:text-xl font-extrabold text-amber-950">
+                🏆 Bảng Vàng "Người Tốt Việc Tốt" (Campus Heroes)
+              </h2>
+              <p className="text-xs text-amber-800">
+                Vinh danh các sinh viên & giảng viên tích cực nhặt được và trao trả lại tài sản
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
+            {heroes.map((h, idx) => (
+              <div key={h.userID} className="bg-white rounded-2xl p-4 border border-amber-200/60 shadow-sm space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold text-amber-600">#{idx + 1}</span>
+                  <span className="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-bold">
+                    {h.foundCount} tin nhặt
+                  </span>
+                </div>
+                <div className="font-bold text-xs text-slate-900 truncate">{h.fullName}</div>
+                <div className="text-[11px] text-slate-500">
+                  {h.studentStaffId || 'Thành viên UniFind'}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 };

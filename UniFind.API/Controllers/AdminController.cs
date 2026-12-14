@@ -221,6 +221,59 @@ namespace UniFind.API.Controllers
             await _context.SaveChangesAsync();
             return Ok(location);
         }
+
+        // ================= Quản lý Báo cáo vi phạm (Reports) =================
+        [HttpGet("reports")]
+        public async Task<IActionResult> GetReports()
+        {
+            var reports = await _context.Reports
+                .Include(r => r.Reporter)
+                .Include(r => r.Item)
+                .OrderByDescending(r => r.CreatedAt)
+                .Select(r => new
+                {
+                    r.ReportID,
+                    r.ItemID,
+                    ItemTitle = r.Item != null ? r.Item.Title : "Không xác định",
+                    ReporterName = r.Reporter != null ? r.Reporter.FullName : "Ẩn danh",
+                    r.Reason,
+                    r.Status,
+                    r.CreatedAt
+                })
+                .ToListAsync();
+
+            return Ok(reports);
+        }
+
+        [HttpPut("reports/{id}/resolve")]
+        public async Task<IActionResult> ResolveReport(int id, [FromBody] ResolveReportDto dto)
+        {
+            var report = await _context.Reports.FindAsync(id);
+            if (report == null) return NotFound();
+
+            var userIdStr = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (int.TryParse(userIdStr, out var handlerId))
+            {
+                report.HandledBy = handlerId;
+            }
+
+            report.Status = dto.Status == "Dismissed" ? "Dismissed" : "Resolved";
+
+            if (dto.HideItem && report.ItemID.HasValue)
+            {
+                var item = await _context.Items.FindAsync(report.ItemID.Value);
+                if (item != null) item.Status = "Hidden";
+            }
+
+            await _context.SaveChangesAsync();
+            return Ok(new { message = "Đã xử lý báo cáo vi phạm." });
+        }
+    }
+
+    public class ResolveReportDto
+    {
+        public string Status { get; set; } = "Resolved";
+        public bool HideItem { get; set; } = false;
     }
 
     public class ChangeRoleDto
