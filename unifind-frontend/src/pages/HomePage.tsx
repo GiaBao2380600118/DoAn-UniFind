@@ -139,6 +139,57 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Interactive Campus Map Section */}
+      {locations.length > 0 && (
+        <section className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+                🗺️ Bản đồ Khuôn viên Trường (Chọn khu vực để lọc nhanh)
+              </h2>
+              <p className="text-xs text-slate-500">
+                Nhấn vào từng tòa nhà / khu vực bên dưới để xem đồ vật bị mất hoặc nhặt được tại đó
+              </p>
+            </div>
+            {selectedLocation && (
+              <button
+                type="button"
+                onClick={() => { setSelectedLocation(undefined); }}
+                className="text-xs font-semibold text-blue-600 hover:text-blue-700 self-start sm:self-auto"
+              >
+                Xem toàn trường
+              </button>
+            )}
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            {locations.map((loc) => {
+              const isSelected = selectedLocation === loc.locationID;
+              return (
+                <button
+                  key={loc.locationID}
+                  type="button"
+                  onClick={() => {
+                    setSelectedLocation(isSelected ? undefined : loc.locationID);
+                  }}
+                  className={`p-3 rounded-2xl border text-left transition flex flex-col justify-between gap-1.5 ${
+                    isSelected
+                      ? 'bg-blue-600 text-white border-blue-600 shadow-md'
+                      : 'bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200 hover:border-blue-300'
+                  }`}
+                >
+                  <div className={`text-[11px] font-bold uppercase tracking-wide ${isSelected ? 'text-blue-100' : 'text-blue-600'}`}>
+                    {loc.building}
+                  </div>
+                  <div className="text-xs font-semibold line-clamp-2 leading-snug">
+                    {loc.areaName}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Filter and Tab Section */}
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">

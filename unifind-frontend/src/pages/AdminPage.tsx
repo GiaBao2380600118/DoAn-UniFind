@@ -474,17 +474,68 @@ export const AdminPage: React.FC = () => {
                     )}
 
                     {claim.status === 'Approved' && (
-                      <button
-                        onClick={() => {
-                          setHandoverClaim(claim);
-                          setHandoverLocation('Văn phòng Thư viện Tầng 1');
-                          setHandoverNote('');
-                        }}
-                        className="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold transition"
-                      >
-                        <FileText className="w-3.5 h-3.5" />
-                        Lập biên bản bàn giao đồ
-                      </button>
+                      <>
+                        <button
+                          onClick={() => {
+                            setHandoverClaim(claim);
+                            setHandoverLocation('Văn phòng Thư viện Tầng 1');
+                            setHandoverNote('');
+                          }}
+                          className="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold transition"
+                        >
+                          <FileText className="w-3.5 h-3.5" />
+                          Lập biên bản bàn giao đồ
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const win = window.open('', '_blank', 'width=800,height=900');
+                            if (!win) return;
+                            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(window.location.origin + '/items/' + claim.itemID)}`;
+                            win.document.write(`
+                              <html>
+                                <head>
+                                  <title>Biên bản bàn giao tài sản #${claim.claimID}</title>
+                                  <style>
+                                    body { font-family: 'Times New Roman', serif; padding: 40px; color: #111; line-height: 1.6; }
+                                    .header { text-align: center; margin-bottom: 24px; }
+                                    .header h2 { margin: 4px 0; text-transform: uppercase; }
+                                    .box { border: 1px solid #333; padding: 16px; border-radius: 6px; margin: 16px 0; }
+                                    .row { display: flex; justify-content: space-between; margin-top: 40px; text-align: center; }
+                                    .sig { width: 45%; }
+                                  </style>
+                                </head>
+                                <body>
+                                  <div class="header">
+                                    <div><strong>HỆ THỐNG QUẢN LÝ ĐỒ THẤT LẠC ĐẠI HỌC – UNIFIND</strong></div>
+                                    <h2>BIÊN BẢN BÀN GIAO TÀI SẢN</h2>
+                                    <div>Mã yêu cầu: #${claim.claimID} | Ngày lập: ${new Date().toLocaleDateString('vi-VN')}</div>
+                                  </div>
+                                  <div class="box">
+                                    <p><strong>Tên tài sản bàn giao:</strong> ${claim.itemTitle}</p>
+                                    <p><strong>Người nhận lại tài sản:</strong> ${claim.userFullName} (SĐT: ${claim.contactPhone || 'Không có'})</p>
+                                    <p><strong>Cán bộ xác nhận bàn giao:</strong> ${user?.fullName || 'Quản trị viên'}</p>
+                                    <p><strong>Bằng chứng đối chiếu đã xác minh:</strong> ${claim.proofDescription}</p>
+                                  </div>
+                                  <div style="text-align:center; margin: 20px 0;">
+                                    <img src="${qrUrl}" alt="QR Code" /><br/>
+                                    <small>Mã QR tra cứu hồ sơ điện tử</small>
+                                  </div>
+                                  <div class="row">
+                                    <div class="sig"><strong>NGƯỜI NHẬN TÀI SẢN</strong><br/><i>(Ký và ghi rõ họ tên)</i></div>
+                                    <div class="sig"><strong>CÁN BỘ BÀN GIAO</strong><br/><i>(Ký và ghi rõ họ tên)</i></div>
+                                  </div>
+                                  <script>window.onload = function() { window.print(); }</script>
+                                </body>
+                              </html>
+                            `);
+                            win.document.close();
+                          }}
+                          className="flex items-center gap-1.5 px-3.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold transition"
+                        >
+                          🖨️ In biên bản A4
+                        </button>
+                      </>
                     )}
 
                     <a
