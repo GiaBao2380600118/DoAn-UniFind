@@ -294,6 +294,21 @@ export const ItemDetailPage: React.FC = () => {
                 Bạn là người tạo bài đăng này. Bạn có thể xem các yêu cầu nhận đồ ở bảng bên dưới.
               </div>
             )}
+
+            {/* QR Code Tra cứu & Bàn giao nhanh */}
+            <div className="mt-4 p-3.5 bg-slate-50 border border-slate-200 rounded-2xl flex items-center gap-4">
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=${encodeURIComponent(window.location.href)}`}
+                alt="QR Code"
+                className="w-16 h-16 rounded-xl border border-slate-200 bg-white p-1 shrink-0"
+              />
+              <div className="space-y-1">
+                <div className="text-xs font-bold text-slate-800">Mã QR Tra cứu & Bàn giao nhanh</div>
+                <p className="text-[11px] text-slate-500 leading-relaxed">
+                  Quét mã QR bằng điện thoại để mở nhanh bài đăng này hoặc dùng đối chiếu khi bàn giao tại văn phòng trường.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -120,6 +120,22 @@ export const HomePage: React.FC = () => {
               Tìm kiếm
             </button>
           </form>
+
+          {/* Premium Trust Badges */}
+          <div className="pt-4 grid grid-cols-3 gap-3 max-w-xl mx-auto text-xs text-blue-100/90">
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/15">
+              <div className="text-lg font-extrabold text-white">AI Smart Match</div>
+              <div className="text-[11px]">Tự động gợi ý khớp đồ</div>
+            </div>
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/15">
+              <div className="text-lg font-extrabold text-white">Bảo mật 2 lớp</div>
+              <div className="text-[11px]">Đối chiếu đặc điểm riêng</div>
+            </div>
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/15">
+              <div className="text-lg font-extrabold text-white">Minh bạch 100%</div>
+              <div className="text-[11px]">Biên bản bàn giao chuẩn</div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -233,6 +249,41 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
         )}
+      </section>
+
+      {/* Premium 3-Step Workflow Section */}
+      <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-6">
+        <div className="text-center space-y-1.5">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Quy trình tìm lại đồ thất lạc chuẩn UniFind
+          </h2>
+          <p className="text-xs text-slate-500">
+            Nhanh chóng, an toàn và minh bạch cho toàn thể sinh viên & giảng viên
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+            <div className="w-8 h-8 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-sm">1</div>
+            <h3 className="font-bold text-sm text-slate-900">Đăng tin & AI Phân tích</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Nhập mô tả đồ bị mất hoặc nhặt được. AI tự động trích xuất thuộc tính và giữ kín đặc điểm nhận dạng riêng tư.
+            </p>
+          </div>
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+            <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">2</div>
+            <h3 className="font-bold text-sm text-slate-900">AI Smart Match & Xác minh</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Hệ thống tự động gợi ý các bài đăng khớp nhau. Chủ nhân gửi bằng chứng đối chiếu để xác minh quyền sở hữu.
+            </p>
+          </div>
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+            <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">3</div>
+            <h3 className="font-bold text-sm text-slate-900">Bàn giao & Hoàn tất</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Người giữ đồ hoặc cán bộ phòng CTSV xác nhận trao trả, lập biên bản bàn giao và cập nhật trạng thái hoàn thành.
+            </p>
+          </div>
+        </div>
       </section>
     </div>
   );
