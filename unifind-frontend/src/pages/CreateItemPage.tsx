@@ -326,7 +326,7 @@ export const CreateItemPage: React.FC = () => {
                 <div className="font-bold text-slate-800 capitalize">{aiAnalysis.material}</div>
               </div>
             </div>
-            {aiAnalysis.keywords.length > 0 && (
+            {aiAnalysis.keywords && aiAnalysis.keywords.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
                 <span className="text-[11px] font-semibold text-violet-800">Từ khóa:</span>
                 {aiAnalysis.keywords.map((kw, i) => (
