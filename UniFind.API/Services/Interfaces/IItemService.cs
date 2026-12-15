@@ -12,6 +12,7 @@ namespace UniFind.API.Services.Interfaces
         Task<List<ItemDto>> GetMyItemsAsync(int userId);
         Task<List<MatchedItemDto>> GetSmartMatchesAsync(int itemId);
         Task<ItemAnalysisResultDto> AnalyzeItemWithAiAsync(AnalyzeItemRequestDto request);
+        Task<AiChatResponseDto> AiChatAsync(AiChatRequestDto request);
         Task<List<Category>> GetCategoriesAsync();
         Task<List<Location>> GetLocationsAsync();
     }

@@ -118,6 +118,21 @@ namespace UniFind.API.Controllers
         }
 
         /// <summary>
+        /// ChatBox AI tìm kiếm đồ vật, trả lời hỏi đáp và gợi ý % Match
+        /// </summary>
+        [HttpPost("ai-chat")]
+        [AllowAnonymous]
+        public async Task<IActionResult> AiChat([FromBody] AiChatRequestDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Message))
+            {
+                return BadRequest(new { message = "Vui lòng nhập nội dung câu hỏi." });
+            }
+            var result = await _itemService.AiChatAsync(dto);
+            return Ok(result);
+        }
+
+        /// <summary>
         /// Gợi ý các bài đăng khớp nhau (AI / Smart Match giữa đồ mất và đồ nhặt được)
         /// </summary>
         [HttpGet("{id}/matches")]

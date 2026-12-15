@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { Navbar } from './components/Navbar';
+import { AiChatWidget } from './components/AiChatWidget';
 import { HomePage } from './pages/HomePage';
 import { ItemDetailPage } from './pages/ItemDetailPage';
 import { CreateItemPage } from './pages/CreateItemPage';
@@ -37,6 +38,7 @@ export const App: React.FC = () => {
               <span>Hotline hỗ trợ: <a href="tel:0905377495" className="font-bold text-blue-600 hover:text-blue-700 hover:underline">0905377495</a></span>
             </p>
           </footer>
+          <AiChatWidget />
         </div>
       </BrowserRouter>
     </AuthProvider>

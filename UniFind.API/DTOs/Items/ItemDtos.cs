@@ -109,5 +109,29 @@ namespace UniFind.API.DTOs.Items
         public string Summary { get; set; } = string.Empty;
         public string SecurityTip { get; set; } = string.Empty;
     }
+
+    public class AiChatRequestDto
+    {
+        public string Message { get; set; } = string.Empty;
+    }
+
+    public class AiChatMatchDto
+    {
+        public int ItemID { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public string ItemType { get; set; } = string.Empty;
+        public string LocationName { get; set; } = string.Empty;
+        public string CategoryName { get; set; } = string.Empty;
+        public string AuthorName { get; set; } = string.Empty;
+        public string? ContactInfo { get; set; }
+        public int MatchScore { get; set; }
+        public List<string> MatchReasons { get; set; } = new List<string>();
+    }
+
+    public class AiChatResponseDto
+    {
+        public string Reply { get; set; } = string.Empty;
+        public List<AiChatMatchDto> Matches { get; set; } = new List<AiChatMatchDto>();
+    }
 }
 

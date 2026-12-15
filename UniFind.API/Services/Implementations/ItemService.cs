@@ -434,6 +434,131 @@ namespace UniFind.API.Services.Implementations
             return tokens;
         }
 
+        public async Task<AiChatResponseDto> AiChatAsync(AiChatRequestDto request)
+        {
+            var msg = request.Message.Trim();
+            var lower = msg.ToLower();
+
+            // 1. FAQ / Quy trình / Hỗ trợ
+            if (lower.Contains("hotline") || lower.Contains("liên hệ trường") || lower.Contains("số điện thoại hỗ trợ"))
+            {
+                return new AiChatResponseDto
+                {
+                    Reply = "Bạn có thể liên hệ trực tiếp **Hotline hỗ trợ UniFind: 0905377495** hoặc đến trực tiếp **Phòng CTSV (Phòng 102 Tòa Hành Chính)** / **Quầy thủ thư Thư viện Tầng 1** để được hỗ trợ nhé!"
+                };
+            }
+
+            if (lower.Contains("quy trình") || lower.Contains("nhận lại đồ") || lower.Contains("cách lấy lại") || lower.Contains("làm sao để nhận"))
+            {
+                return new AiChatResponseDto
+                {
+                    Reply = "📋 **Quy trình nhận lại đồ tại UniFind gồm 3 bước:**\n1. Tìm bài đăng nhặt được khớp với đồ của bạn.\n2. Bấm **'Đây là đồ của tôi – Gửi yêu cầu nhận lại'** và nhập đặc điểm bí mật để đối chiếu.\n3. Sau khi người giữ đồ hoặc Staff duyệt, bạn mang thẻ sinh viên/CCCD đến nhận và ký biên bản bàn giao!"
+                };
+            }
+
+            if (lower.Contains("đăng tin") || lower.Contains("báo mất") || lower.Contains("nhặt được thì làm sao"))
+            {
+                return new AiChatResponseDto
+                {
+                    Reply = "📝 Bạn chỉ cần bấm nút **'+ Đăng tin mới'** trên thanh menu, chọn **'Tôi bị mất đồ'** hoặc **'Tôi nhặt được đồ'**, nhập mô tả (có thể dùng nút **AI Phân tích thuộc tính** cho nhanh) rồi gửi bài nhé!"
+                };
+            }
+
+            // 2. Tìm kiếm & Chấm điểm % Match
+            string? targetType = null;
+            if (lower.Contains("mất") || lower.Contains("rơi") || lower.Contains("quên") || lower.Contains("tìm giúp"))
+            {
+                targetType = "Found"; // Người dùng bị mất -> tìm trong đồ nhặt được
+            }
+            else if (lower.Contains("nhặt được") || lower.Contains("lượm được") || lower.Contains("ai mất"))
+            {
+                targetType = "Lost"; // Người dùng nhặt được -> tìm trong đồ bị mất
+            }
+
+            var analysis = await AnalyzeItemWithAiAsync(new AnalyzeItemRequestDto { Title = msg, Description = msg });
+            var queryTokens = ExtractKeywords(msg);
+
+            var candidatesQuery = _context.Items
+                .Include(i => i.User)
+                .Include(i => i.Category)
+                .Include(i => i.Location)
+                .Where(i => i.Status == "Approved_Searching" || i.Status == "VerifyingClaim");
+
+            if (targetType != null)
+            {
+                candidatesQuery = candidatesQuery.Where(i => i.ItemType == targetType);
+            }
+
+            var candidates = await candidatesQuery.ToListAsync();
+            var matches = new List<AiChatMatchDto>();
+
+            foreach (var c in candidates)
+            {
+                int score = 0;
+                var reasons = new List<string>();
+
+                if (analysis.SuggestedCategoryID.HasValue && c.CategoryID == analysis.SuggestedCategoryID.Value)
+                {
+                    score += 35;
+                    reasons.Add($"Cùng danh mục {c.Category?.CategoryName}");
+                }
+
+                if (c.Location != null)
+                {
+                    var locText = $"{c.Location.Building} {c.Location.AreaName}".ToLower();
+                    if (queryTokens.Any(t => locText.Contains(t)))
+                    {
+                        score += 25;
+                        reasons.Add($"Khớp khu vực {c.Location.AreaName}");
+                    }
+                }
+
+                var itemTokens = ExtractKeywords($"{c.Title} {c.Description}");
+                var common = queryTokens.Intersect(itemTokens).ToList();
+                if (common.Count > 0)
+                {
+                    score += Math.Min(35, common.Count * 10);
+                    reasons.Add($"Trùng từ khóa: {string.Join(", ", common.Take(4))}");
+                }
+
+                if (score >= 20)
+                {
+                    string contact = c.CustodyType == "HandedToOffice" && !string.IsNullOrWhiteSpace(c.CurrentStorageLocation)
+                        ? $"Lưu kho tại: {c.CurrentStorageLocation}"
+                        : (!string.IsNullOrWhiteSpace(c.User?.Phone) ? $"SĐT: {c.User.Phone}" : $"Liên hệ qua bài đăng ({c.User?.FullName})");
+
+                    matches.Add(new AiChatMatchDto
+                    {
+                        ItemID = c.ItemID,
+                        Title = c.Title,
+                        ItemType = c.ItemType,
+                        LocationName = c.Location != null ? $"{c.Location.Building} - {c.Location.AreaName}" : string.Empty,
+                        CategoryName = c.Category?.CategoryName ?? string.Empty,
+                        AuthorName = c.User?.FullName ?? string.Empty,
+                        ContactInfo = contact,
+                        MatchScore = Math.Min(99, score),
+                        MatchReasons = reasons
+                    });
+                }
+            }
+
+            var topMatches = matches.OrderByDescending(m => m.MatchScore).Take(4).ToList();
+
+            if (topMatches.Count > 0)
+            {
+                return new AiChatResponseDto
+                {
+                    Reply = $"🤖 Tôi đã quét toàn bộ hệ thống và tìm thấy **{topMatches.Count} bài đăng phù hợp nhất** với mô tả của bạn! Bạn có thể bấm vào từng thẻ bên dưới để xem chi tiết và liên hệ ngay:",
+                    Matches = topMatches
+                };
+            }
+
+            return new AiChatResponseDto
+            {
+                Reply = "🤔 Hiện tại tôi chưa tìm thấy bài đăng nào trùng khớp hoàn toàn với mô tả của bạn trong hệ thống. Bạn hãy bấm **'+ Đăng tin mới'** để hệ thống lưu lại và tự động thông báo ngay khi có người đăng tin khớp nhé! (Hoặc gọi Hotline **0905377495** nếu cần hỗ trợ gấp)."
+            };
+        }
+
         public async Task<List<Category>> GetCategoriesAsync()
         {
             return await _context.Categories.Where(c => c.IsActive).ToListAsync();
