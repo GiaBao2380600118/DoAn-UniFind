@@ -149,12 +149,22 @@ export const CreateItemPage: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto py-6 space-y-8 pb-16">
       {/* Header */}
-      <div className="text-center space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          Đăng tin đồ thất lạc
+      <div className={`text-center space-y-2 p-6 rounded-3xl border ${
+        itemType === 'Lost'
+          ? 'bg-rose-50/70 border-rose-200'
+          : 'bg-emerald-50/70 border-emerald-200'
+      }`}>
+        <h1 className={`text-2xl sm:text-3xl font-extrabold ${
+          itemType === 'Lost' ? 'text-rose-900' : 'text-emerald-900'
+        }`}>
+          {itemType === 'Lost' ? '🔍 Đăng tin Báo mất tài sản' : '🤝 Đăng tin Nhặt được tài sản'}
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-          Cung cấp thông tin chi tiết và chính xác sẽ giúp quá trình tìm kiếm và xác minh đồ vật diễn ra nhanh chóng nhất.
+        <p className={`text-xs sm:text-sm max-w-lg mx-auto ${
+          itemType === 'Lost' ? 'text-rose-700' : 'text-emerald-700'
+        }`}>
+          {itemType === 'Lost'
+            ? 'Hãy mô tả chi tiết đặc điểm đồ vật bị mất để cộng đồng và AI dễ dàng ghép đôi với tin nhặt được.'
+            : 'Chỉ công khai thông tin chung và giữ kín đặc điểm riêng tư để tránh tình trạng nhận vơ tài sản.'}
         </p>
       </div>
 
@@ -200,7 +210,11 @@ export const CreateItemPage: React.FC = () => {
             required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Ví dụ: Rơi ví da màu đen tại Canteen..."
+            placeholder={
+              itemType === 'Lost'
+                ? 'Ví dụ: Rơi ví da màu đen có thẻ sinh viên tại Canteen...'
+                : 'Ví dụ: Nhặt được ví da màu đen tại Canteen (liên hệ nhận lại)...'
+            }
             className="w-full text-sm p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
           />
         </div>
@@ -278,7 +292,11 @@ export const CreateItemPage: React.FC = () => {
             rows={3}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Mô tả các đặc điểm chung: màu sắc, nhãn hiệu cơ bản, vị trí cụ thể lúc rơi hoặc nhặt được..."
+            placeholder={
+              itemType === 'Lost'
+                ? 'Mô tả càng chi tiết càng tốt: màu sắc, nhãn hiệu, kích thước, tình trạng để người nhặt dễ nhận ra...'
+                : 'Chỉ mô tả đặc điểm chung (màu sắc, loại đồ, vị trí nhặt). KHÔNG công khai số tiền, số thẻ hay tên trên giấy tờ...'
+            }
             className="w-full text-sm p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
           />
         </div>
@@ -445,10 +463,18 @@ export const CreateItemPage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3.5 px-6 rounded-2xl shadow-md transition disabled:opacity-50"
+            className={`w-full flex items-center justify-center gap-2 text-white font-semibold py-3.5 px-6 rounded-2xl shadow-md transition disabled:opacity-50 ${
+              itemType === 'Lost'
+                ? 'bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700'
+                : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700'
+            }`}
           >
             <PlusCircle className="w-5 h-5" />
-            {submitting ? 'Đang gửi bài...' : 'Đăng bài lên hệ thống UniFind'}
+            {submitting
+              ? 'Đang gửi bài...'
+              : itemType === 'Lost'
+              ? 'Đăng tin Báo mất đồ'
+              : 'Đăng tin Nhặt được đồ'}
           </button>
         </div>
       </form>
