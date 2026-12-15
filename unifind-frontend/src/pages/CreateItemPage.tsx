@@ -344,28 +344,26 @@ export const CreateItemPage: React.FC = () => {
           </div>
         )}
 
-        {/* Private Description (Bảo mật) */}
-        <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-2">
-          <div className="flex items-center gap-2 text-amber-900 font-bold text-xs">
-            <Lock className="w-4 h-4 text-amber-600" />
-            <span>Đặc điểm nhận dạng riêng tư (Bảo mật - Chỉ bạn & Nhân viên thấy)</span>
+        {/* Private Description (Chỉ hiển thị cho tin Nhặt được để chống nhận vơ) */}
+        {itemType === 'Found' && (
+          <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-2">
+            <div className="flex items-center gap-2 text-amber-900 font-bold text-xs">
+              <Lock className="w-4 h-4 text-amber-600" />
+              <span>Đặc điểm nhận dạng riêng tư (Bảo mật - Chỉ bạn & Nhân viên thấy)</span>
+            </div>
+            <p className="text-[11px] text-amber-800 leading-relaxed">
+              Giúp đối chiếu khi có người liên hệ xin nhận lại. Hãy giữ kín những chi tiết đặc biệt như: tên trên thẻ, số tiền cụ thể, sticker bên trong nắp, hoặc mật khẩu màn hình khóa.
+            </p>
+            <textarea
+              rows={2}
+              required
+              value={privateDescription}
+              onChange={(e) => setPrivateDescription(e.target.value)}
+              placeholder="BẮT BUỘC cho tin nhặt được: Ghi rõ số tiền, số đuôi thẻ, vết trầy riêng... để đối chiếu chống nhận vơ."
+              className="w-full text-xs p-3 rounded-xl border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-800 bg-white"
+            />
           </div>
-          <p className="text-[11px] text-amber-800 leading-relaxed">
-            Giúp đối chiếu khi có người liên hệ xin nhận lại. Hãy giữ kín những chi tiết đặc biệt như: tên trên thẻ, số tiền cụ thể, sticker bên trong nắp, hoặc mật khẩu màn hình khóa.
-          </p>
-          <textarea
-            rows={2}
-            required={itemType === 'Found'}
-            value={privateDescription}
-            onChange={(e) => setPrivateDescription(e.target.value)}
-            placeholder={
-              itemType === 'Found'
-                ? 'BẮT BUỘC cho tin nhặt được: Ghi rõ số tiền, số đuôi thẻ, vết trầy riêng... để đối chiếu chống nhận vơ.'
-                : 'Tùy chọn: Ghi chú đặc điểm riêng nếu có để đối chiếu khi có nhiều người báo nhặt được đồ giống nhau.'
-            }
-            className="w-full text-xs p-3 rounded-xl border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-800 bg-white"
-          />
-        </div>
+        )}
 
         {/* Image Upload / URL */}
         <div className="space-y-2">
