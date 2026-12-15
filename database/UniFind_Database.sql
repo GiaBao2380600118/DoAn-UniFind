@@ -208,6 +208,21 @@ CREATE TABLE dbo.AuditLogs (
 );
 GO
 
+-- 13. BẢNG ITEMMATCHES (Lưu trữ gợi ý ghép cặp tự động Lost <-> Found)
+IF OBJECT_ID('dbo.ItemMatches', 'U') IS NOT NULL DROP TABLE dbo.ItemMatches;
+CREATE TABLE dbo.ItemMatches (
+    MatchID INT IDENTITY(1,1) PRIMARY KEY,
+    LostItemID INT NOT NULL,
+    FoundItemID INT NOT NULL,
+    MatchScore INT NOT NULL,
+    IsDismissed BIT NOT NULL DEFAULT 0,
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT FK_ItemMatches_Lost FOREIGN KEY (LostItemID) REFERENCES dbo.Items(ItemID),
+    CONSTRAINT FK_ItemMatches_Found FOREIGN KEY (FoundItemID) REFERENCES dbo.Items(ItemID),
+    CONSTRAINT UQ_ItemMatches_Pair UNIQUE (LostItemID, FoundItemID)
+);
+GO
+
 -- =========================================================================
 -- CÁC CHỈ MỤC INDEX ĐỂ TỐI ƯU HIỆU NĂNG TÌM KIẾM
 -- =========================================================================
@@ -278,17 +293,17 @@ VALUES (
     N'Làm rơi ví da nam màu nâu tại bàn tự học Thư viện tầng 2',
     N'Tôi có ngồi học tại thư viện tầng 2 chiều ngày hôm qua, lúc ra về có để quên chiếc ví da màu nâu sẫm, bên ngoài có logo kim loại nhỏ.',
     N'Bên trong có CCCD tên Nguyễn Văn An, 1 thẻ ATM Vietcombank đuôi 4821 và khoảng 250.000 VNĐ tiền mặt.',
-    'Lost', '2026-11-02 15:30:00', 'Returned_HandedOver', 'SelfRetained'
+    'Lost', '2026-11-02 15:30:00', 'Returned_HandedOver', 'NotApplicable'
 );
 
 -- Bài 2: Sinh viên Mai (UserID = 6) nhặt được ví tương tự
-INSERT INTO dbo.Items (UserID, CategoryID, LocationID, Title, Description, PrivateDescription, ItemType, LostFoundDate, Status, CustodyType, CurrentStorageLocation)
+INSERT INTO dbo.Items (UserID, CategoryID, LocationID, Title, Description, PrivateDescription, ItemType, LostFoundDate, Status, CustodyType, CurrentStorageLocation, MatchedItemID)
 VALUES (
     6, 1, 1, 
     N'Nhặt được ví da nam màu nâu tại khu tự học Thư viện',
     N'Chiều qua mình nhặt được một chiếc ví da nam màu nâu rơi dưới gầm ghế dãy bàn tự học Thư viện tầng 2. Mình đã mang bàn giao cho bàn Quầy thủ thư tầng 1.',
     N'Bên trong có thẻ sinh viên tên An và một số giấy tờ tùy thân khác.',
-    'Found', '2026-11-02 17:00:00', 'Returned_HandedOver', 'HandedToOffice', N'Tủ đồ thất lạc Thư viện Tầng 1 - Ngăn A03'
+    'Found', '2026-11-02 17:00:00', 'Returned_HandedOver', 'HandedToOffice', N'Tủ đồ thất lạc Thư viện Tầng 1 - Ngăn A03', 1
 );
 
 -- Bài 3: Giảng viên Võ Minh Quân (UserID = 3) để quên máy tính cầm tay
@@ -298,7 +313,7 @@ VALUES (
     N'Quên máy tính Casio fx-580VN X tại bàn giáo viên phòng máy B302',
     N'Sau giờ dạy tiết 7-9 ngày thứ Hai, tôi có để quên một máy tính Casio màu đen trên bàn giáo viên phòng B302.',
     N'Mặt sau máy có dán sticker hình logo trường và viết tắt chữ GV.VMQ.',
-    'Lost', '2026-11-01 16:45:00', 'Approved_Searching', 'SelfRetained'
+    'Lost', '2026-11-01 16:45:00', 'Approved_Searching', 'NotApplicable'
 );
 
 -- Bài 4: Sinh viên Phúc (UserID = 7) nhặt được tai nghe Bluetooth

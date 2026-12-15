@@ -131,8 +131,8 @@ export const CreateItemPage: React.FC = () => {
         lostFoundDate: new Date(lostFoundDate).toISOString(),
         categoryID: Number(categoryID),
         locationID: Number(locationID),
-        custodyType,
-        currentStorageLocation: custodyType === 'HandedToOffice' ? storageLocation : null,
+        custodyType: itemType === 'Lost' ? 'NotApplicable' : custodyType,
+        currentStorageLocation: itemType === 'Found' && custodyType === 'HandedToOffice' ? storageLocation : null,
         imageUrls: imageUrl.trim() ? [imageUrl.trim()] : [],
       };
 
@@ -355,9 +355,14 @@ export const CreateItemPage: React.FC = () => {
           </p>
           <textarea
             rows={2}
+            required={itemType === 'Found'}
             value={privateDescription}
             onChange={(e) => setPrivateDescription(e.target.value)}
-            placeholder="Ví dụ: Trong ví có 3 tờ 50k, 1 thẻ ngân hàng đuôi số 1234, vết trầy ở góc dưới bên phải..."
+            placeholder={
+              itemType === 'Found'
+                ? 'BẮT BUỘC cho tin nhặt được: Ghi rõ số tiền, số đuôi thẻ, vết trầy riêng... để đối chiếu chống nhận vơ.'
+                : 'Tùy chọn: Ghi chú đặc điểm riêng nếu có để đối chiếu khi có nhiều người báo nhặt được đồ giống nhau.'
+            }
             className="w-full text-xs p-3 rounded-xl border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-800 bg-white"
           />
         </div>
