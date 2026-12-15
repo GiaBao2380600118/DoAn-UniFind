@@ -110,7 +110,7 @@ namespace UniFind.API.Controllers
         /// AI LLM phân tích mô tả đồ vật -> trích xuất thuộc tính (màu sắc, thương hiệu, danh mục, từ khóa)
         /// </summary>
         [HttpPost("analyze")]
-        [Authorize]
+        [AllowAnonymous]
         public async Task<IActionResult> AnalyzeItem([FromBody] AnalyzeItemRequestDto dto)
         {
             var result = await _itemService.AnalyzeItemWithAiAsync(dto);

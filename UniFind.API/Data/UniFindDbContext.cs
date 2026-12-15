@@ -26,6 +26,13 @@ namespace UniFind.API.Data
         {
             base.OnModelCreating(modelBuilder);
 
+            // Khai báo Trigger cho EF Core 8 để tránh lỗi OUTPUT clause trên SQL Server
+            modelBuilder.Entity<Item>()
+                .ToTable("Items", tb => tb.HasTrigger("TRG_Items_StatusAudit"));
+
+            modelBuilder.Entity<HandoverRecord>()
+                .ToTable("HandoverRecords", tb => tb.HasTrigger("TRG_Handover_Complete"));
+
             // User Email Unique
             modelBuilder.Entity<User>()
                 .HasIndex(u => u.Email)
