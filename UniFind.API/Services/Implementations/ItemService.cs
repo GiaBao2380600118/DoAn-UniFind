@@ -296,17 +296,23 @@ namespace UniFind.API.Services.Implementations
                     reasons.Add($"Trùng từ khóa: {string.Join(", ", commonTokens.Take(5))}");
                 }
 
-                // 4. Time proximity (+up to 10)
+                // 4. Time proximity & directional logic (FoundDate >= LostDate is logical)
+                bool isChronologicalValid = source.ItemType == "Lost"
+                    ? c.LostFoundDate >= source.LostFoundDate.AddHours(-12)
+                    : c.LostFoundDate <= source.LostFoundDate.AddHours(12);
+
                 var daysDiff = Math.Abs((c.LostFoundDate - source.LostFoundDate).TotalDays);
-                if (daysDiff <= 1)
+                if (isChronologicalValid && daysDiff <= 2)
                 {
-                    score += 10;
-                    reasons.Add("Thời gian mất/nhặt gần nhau (trong 24h)");
+                    score += 15;
+                    reasons.Add(source.ItemType == "Lost"
+                        ? "Nhặt được ngay sau thời điểm bị mất"
+                        : "Bị mất ngay trước thời điểm nhặt được");
                 }
-                else if (daysDiff <= 7)
+                else if (isChronologicalValid && daysDiff <= 7)
                 {
-                    score += 5;
-                    reasons.Add("Thời gian trong cùng tuần");
+                    score += 8;
+                    reasons.Add("Thời gian hợp lý (trong cùng tuần)");
                 }
 
                 if (score >= 25)
@@ -393,6 +399,10 @@ namespace UniFind.API.Services.Implementations
             // 5. Keywords
             var keywords = ExtractKeywords(text).Take(8).ToList();
 
+            string securityTip = request.ItemType == "Found"
+                ? "Lưu ý cho người nhặt được: Không nên công khai số tiền, số đuôi thẻ hoặc tên trên giấy tờ ở phần Mô tả công khai. Hãy đưa vào ô 'Đặc điểm nhận dạng riêng tư' để đối chiếu chống nhận vơ!"
+                : "Gợi ý cho người mất đồ: Mô tả rõ màu sắc, vị trí rơi và thời gian giúp AI tăng độ chính xác khi ghép đôi với các tin nhặt được.";
+
             return new ItemAnalysisResultDto
             {
                 SuggestedCategoryID = suggestedCatId,
@@ -401,7 +411,8 @@ namespace UniFind.API.Services.Implementations
                 Brand = brandStr,
                 Material = materialStr,
                 Keywords = keywords,
-                Summary = $"Đồ vật thuộc nhóm '{suggestedCatName}', màu {colorStr}, thương hiệu {brandStr}, chất liệu {materialStr}."
+                Summary = $"Đồ vật thuộc nhóm '{suggestedCatName}', màu {colorStr}, thương hiệu {brandStr}, chất liệu {materialStr}.",
+                SecurityTip = securityTip
             };
         }
 

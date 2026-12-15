@@ -277,7 +277,9 @@ export const ItemDetailPage: React.FC = () => {
                   className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-6 rounded-2xl shadow-md hover:shadow-lg transition"
                 >
                   <Send className="w-4 h-4" />
-                  Đây là đồ của tôi – Gửi yêu cầu nhận lại
+                  {isLost
+                    ? 'Tôi nhặt được / Có thông tin món đồ này'
+                    : 'Đây là đồ của tôi – Gửi yêu cầu nhận lại'}
                 </button>
               ) : (
                 <Link

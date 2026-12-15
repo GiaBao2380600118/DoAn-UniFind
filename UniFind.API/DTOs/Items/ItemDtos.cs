@@ -95,6 +95,7 @@ namespace UniFind.API.DTOs.Items
     {
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
+        public string ItemType { get; set; } = "Lost"; // 'Lost' hoặc 'Found'
     }
 
     public class ItemAnalysisResultDto
@@ -106,6 +107,7 @@ namespace UniFind.API.DTOs.Items
         public string Material { get; set; } = string.Empty;
         public List<string> Keywords { get; set; } = new List<string>();
         public string Summary { get; set; } = string.Empty;
+        public string SecurityTip { get; set; } = string.Empty;
     }
 }
 

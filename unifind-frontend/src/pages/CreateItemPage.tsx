@@ -41,6 +41,7 @@ export const CreateItemPage: React.FC = () => {
     material: string;
     keywords: string[];
     summary: string;
+    securityTip?: string;
   } | null>(null);
 
   const handleAiAnalyze = async () => {
@@ -53,6 +54,7 @@ export const CreateItemPage: React.FC = () => {
       const res = await api.post('/items/analyze', {
         title: title.trim(),
         description: description.trim(),
+        itemType,
       });
       setAiAnalysis(res.data);
       if (res.data.suggestedCategoryID) {
@@ -314,6 +316,11 @@ export const CreateItemPage: React.FC = () => {
                     #{kw}
                   </span>
                 ))}
+              </div>
+            )}
+            {aiAnalysis.securityTip && (
+              <div className="p-2.5 bg-white/90 border border-violet-200 rounded-xl text-[11px] text-violet-900 font-medium">
+                💡 {aiAnalysis.securityTip}
               </div>
             )}
           </div>
