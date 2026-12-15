@@ -85,7 +85,10 @@ CREATE TABLE dbo.Items (
     UpdatedAt DATETIME2 NULL,
     CONSTRAINT FK_Items_Users FOREIGN KEY (UserID) REFERENCES dbo.Users(UserID),
     CONSTRAINT FK_Items_Categories FOREIGN KEY (CategoryID) REFERENCES dbo.Categories(CategoryID),
-    CONSTRAINT FK_Items_Locations FOREIGN KEY (LocationID) REFERENCES dbo.Locations(LocationID)
+    CONSTRAINT FK_Items_Locations FOREIGN KEY (LocationID) REFERENCES dbo.Locations(LocationID),
+    CONSTRAINT CK_Items_ItemType CHECK (ItemType IN ('Lost', 'Found')),
+    CONSTRAINT CK_Items_Status CHECK (Status IN ('PendingApproval', 'Approved_Searching', 'VerifyingClaim', 'Returned_HandedOver', 'Rejected', 'Hidden', 'Cancelled')),
+    CONSTRAINT CK_Items_CustodyType CHECK (CustodyType IN ('SelfRetained', 'HandedToOffice'))
 );
 GO
 
@@ -116,7 +119,8 @@ CREATE TABLE dbo.Claims (
     CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
     CONSTRAINT FK_Claims_Items FOREIGN KEY (ItemID) REFERENCES dbo.Items(ItemID),
     CONSTRAINT FK_Claims_Users FOREIGN KEY (UserID) REFERENCES dbo.Users(UserID),
-    CONSTRAINT FK_Claims_ReviewedBy FOREIGN KEY (ReviewedBy) REFERENCES dbo.Users(UserID)
+    CONSTRAINT FK_Claims_ReviewedBy FOREIGN KEY (ReviewedBy) REFERENCES dbo.Users(UserID),
+    CONSTRAINT CK_Claims_Status CHECK (Status IN ('Pending', 'Approved', 'Rejected', 'Cancelled'))
 );
 GO
 
@@ -168,7 +172,9 @@ CREATE TABLE dbo.Reports (
     CONSTRAINT FK_Reports_Reporter FOREIGN KEY (ReporterID) REFERENCES dbo.Users(UserID),
     CONSTRAINT FK_Reports_Items FOREIGN KEY (ItemID) REFERENCES dbo.Items(ItemID),
     CONSTRAINT FK_Reports_Claims FOREIGN KEY (ClaimID) REFERENCES dbo.Claims(ClaimID),
-    CONSTRAINT FK_Reports_HandledBy FOREIGN KEY (HandledBy) REFERENCES dbo.Users(UserID)
+    CONSTRAINT FK_Reports_HandledBy FOREIGN KEY (HandledBy) REFERENCES dbo.Users(UserID),
+    CONSTRAINT CK_Reports_Status CHECK (Status IN ('Pending', 'Resolved', 'Dismissed')),
+    CONSTRAINT CK_Reports_Target CHECK ((ItemID IS NOT NULL AND ClaimID IS NULL) OR (ItemID IS NULL AND ClaimID IS NOT NULL))
 );
 GO
 
@@ -210,6 +216,8 @@ CREATE INDEX IX_Items_CategoryID ON dbo.Items (CategoryID);
 CREATE INDEX IX_Items_LocationID ON dbo.Items (LocationID);
 CREATE INDEX IX_Items_LostFoundDate ON dbo.Items (LostFoundDate DESC);
 CREATE INDEX IX_Claims_ItemID_Status ON dbo.Claims (ItemID, Status);
+CREATE UNIQUE INDEX UX_Claims_Item_User_Pending ON dbo.Claims (ItemID, UserID) WHERE Status = 'Pending';
+CREATE INDEX IX_Users_StudentStaffId ON dbo.Users (StudentStaffId) WHERE StudentStaffId IS NOT NULL;
 CREATE INDEX IX_Notifications_User_Read ON dbo.Notifications (UserID, IsRead);
 GO
 
@@ -263,27 +271,27 @@ INSERT INTO dbo.Locations (Campus, Building, AreaName, Description) VALUES
 GO
 
 -- 5. Insert Sample Items
--- Bài 1: Sinh viên An mất ví
+-- Bài 1: Sinh viên An (UserID = 5) mất ví
 INSERT INTO dbo.Items (UserID, CategoryID, LocationID, Title, Description, PrivateDescription, ItemType, LostFoundDate, Status, CustodyType)
 VALUES (
-    6, 1, 1, 
+    5, 1, 1, 
     N'Làm rơi ví da nam màu nâu tại bàn tự học Thư viện tầng 2',
     N'Tôi có ngồi học tại thư viện tầng 2 chiều ngày hôm qua, lúc ra về có để quên chiếc ví da màu nâu sẫm, bên ngoài có logo kim loại nhỏ.',
     N'Bên trong có CCCD tên Nguyễn Văn An, 1 thẻ ATM Vietcombank đuôi 4821 và khoảng 250.000 VNĐ tiền mặt.',
-    'Lost', '2026-11-02 15:30:00', 'Approved_Searching', 'SelfRetained'
+    'Lost', '2026-11-02 15:30:00', 'Returned_HandedOver', 'SelfRetained'
 );
 
--- Bài 2: Sinh viên Mai nhặt được ví tương tự
+-- Bài 2: Sinh viên Mai (UserID = 6) nhặt được ví tương tự
 INSERT INTO dbo.Items (UserID, CategoryID, LocationID, Title, Description, PrivateDescription, ItemType, LostFoundDate, Status, CustodyType, CurrentStorageLocation)
 VALUES (
-    7, 1, 1, 
+    6, 1, 1, 
     N'Nhặt được ví da nam màu nâu tại khu tự học Thư viện',
     N'Chiều qua mình nhặt được một chiếc ví da nam màu nâu rơi dưới gầm ghế dãy bàn tự học Thư viện tầng 2. Mình đã mang bàn giao cho bàn Quầy thủ thư tầng 1.',
     N'Bên trong có thẻ sinh viên tên An và một số giấy tờ tùy thân khác.',
-    'Found', '2026-11-02 17:00:00', 'VerifyingClaim', 'HandedToOffice', N'Tủ đồ thất lạc Thư viện Tầng 1 - Ngăn A03'
+    'Found', '2026-11-02 17:00:00', 'Returned_HandedOver', 'HandedToOffice', N'Tủ đồ thất lạc Thư viện Tầng 1 - Ngăn A03'
 );
 
--- Bài 3: Giảng viên để quên máy tính cầm tay
+-- Bài 3: Giảng viên Võ Minh Quân (UserID = 3) để quên máy tính cầm tay
 INSERT INTO dbo.Items (UserID, CategoryID, LocationID, Title, Description, PrivateDescription, ItemType, LostFoundDate, Status, CustodyType)
 VALUES (
     3, 8, 4,
@@ -293,10 +301,10 @@ VALUES (
     'Lost', '2026-11-01 16:45:00', 'Approved_Searching', 'SelfRetained'
 );
 
--- Bài 4: Sinh viên Phúc nhặt được tai nghe Bluetooth
+-- Bài 4: Sinh viên Phúc (UserID = 7) nhặt được tai nghe Bluetooth
 INSERT INTO dbo.Items (UserID, CategoryID, LocationID, Title, Description, PrivateDescription, ItemType, LostFoundDate, Status, CustodyType)
 VALUES (
-    8, 4, 6,
+    7, 4, 6,
     N'Nhặt được hộp tai nghe Bluetooth màu trắng ở Canteen',
     N'Trưa nay tại bàn canteen số 12 mình có nhặt được 1 hộp tai nghe không dây màu trắng, vỏ có ốp silicon.',
     N'Ốp silicon màu xanh mint có móc khóa hình chú vịt vàng, tai bên trái bị trầy nhẹ ở đuôi.',
@@ -312,19 +320,19 @@ INSERT INTO dbo.ItemImages (ItemID, ImageUrl, IsThumbnail) VALUES
 (4, 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600', 1);
 GO
 
--- 7. Insert Sample Claim (An nhận ví của Mai bàn giao)
+-- 7. Insert Sample Claim (An UserID = 5 nhận ví của Mai ItemID = 2)
 INSERT INTO dbo.Claims (ItemID, UserID, ProofDescription, ContactPhone, Status, ReviewedBy, ReviewedAt, ReviewNote)
 VALUES (
-    2, 6,
+    2, 5,
     N'Tôi là chủ nhân của chiếc ví. Trong ví có CCCD mang tên Nguyễn Văn An, ngày sinh 15/08/2003, và thẻ sinh viên trường. Tôi có thể đọc đúng số đuôi thẻ ngân hàng bên trong.',
     '0904000002', 'Approved', 2, '2026-11-03 08:00:00', N'Đã đối chiếu thông tin CCCD trùng khớp với bạn An'
 );
 GO
 
--- 8. Insert Sample Handover Record (Thủ thư bàn giao cho bạn An)
+-- 8. Insert Sample Handover Record (Cô Bích StaffID = 2 bàn giao cho bạn An ReceiverID = 5)
 INSERT INTO dbo.HandoverRecords (ClaimID, StaffID, ReceiverID, HandoverDate, HandoverLocation, Note, Confirmed)
 VALUES (
-    1, 2, 6, 
+    1, 2, 5, 
     '2026-11-03 08:30:00',
     N'Quầy quản lý bạn đọc Thư viện Tầng 1',
     N'Sinh viên Nguyễn Văn An đã ký xác nhận nhận lại đầy đủ tài sản gồm ví, giấy tờ tùy thân và tiền mặt.',
@@ -332,9 +340,27 @@ VALUES (
 );
 GO
 
--- 9. Insert Sample Notifications
+-- 9. Insert Sample Notifications (UserID = 5 An, UserID = 6 Mai)
 INSERT INTO dbo.Notifications (UserID, Title, Message, LinkUrl, Type) VALUES
-(6, N'Yêu cầu nhận đồ đã được chấp thuận', N'Yêu cầu nhận lại ví của bạn tại Thư viện đã được nhân viên chấp thuận. Vui lòng đến Quầy thủ thư Tầng 1 để nhận lại đồ.', '/claims/1', 'ClaimApproved'),
-(7, N'Đồ bạn nhặt được đã bàn giao thành công', N'Chiếc ví bạn nhặt được tại Thư viện đã được trao trả tận tay cho chủ nhân. Cảm ơn nghĩa cử đẹp của bạn!', '/items/2', 'HandoverComplete');
+(5, N'Yêu cầu nhận đồ đã được chấp thuận', N'Yêu cầu nhận lại ví của bạn tại Thư viện đã được nhân viên chấp thuận. Vui lòng đến Quầy thủ thư Tầng 1 để nhận lại đồ.', '/claims/1', 'ClaimApproved'),
+(6, N'Đồ bạn nhặt được đã bàn giao thành công', N'Chiếc ví bạn nhặt được tại Thư viện đã được trao trả tận tay cho chủ nhân. Cảm ơn nghĩa cử đẹp của bạn!', '/items/2', 'HandoverComplete');
+GO
+
+-- 10. Insert Sample ItemStatusHistory (Lịch sử trạng thái của Bài 2)
+INSERT INTO dbo.ItemStatusHistory (ItemID, ChangedBy, OldStatus, NewStatus, Reason, ChangedAt) VALUES
+(2, 2, 'PendingApproval', 'Approved_Searching', N'Nhân viên kiểm duyệt bài đăng hợp lệ', '2026-11-02 17:15:00'),
+(2, 5, 'Approved_Searching', 'VerifyingClaim', N'Sinh viên Nguyễn Văn An gửi yêu cầu nhận lại ví', '2026-11-03 07:30:00'),
+(2, 2, 'VerifyingClaim', 'Returned_HandedOver', N'Hoàn tất bàn giao tài sản cho người nhận', '2026-11-03 08:30:00');
+GO
+
+-- 11. Insert Sample Reports (Báo cáo vi phạm mẫu)
+INSERT INTO dbo.Reports (ReporterID, ItemID, Reason, Status, HandledBy) VALUES
+(4, 4, N'Kiểm tra xác minh thông tin người nhặt được tai nghe tại Canteen', 'Resolved', 1);
+GO
+
+-- 12. Insert Sample AuditLogs (Nhật ký hệ thống)
+INSERT INTO dbo.AuditLogs (UserID, Action, TableName, RecordID, IpAddress, NewData) VALUES
+(2, 'APPROVE_CLAIM', 'Claims', 1, '127.0.0.1', N'{"Status":"Approved"}'),
+(2, 'CREATE_HANDOVER', 'HandoverRecords', 1, '127.0.0.1', N'{"Confirmed":true}');
 GO
 
