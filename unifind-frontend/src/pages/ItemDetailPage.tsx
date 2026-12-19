@@ -44,6 +44,8 @@ export const ItemDetailPage: React.FC = () => {
     sentAt: string;
   }[]>([]);
   const [chatInput, setChatInput] = useState('');
+  const [chatOpen, setChatOpen] = useState(true);
+  const [chatExpanded, setChatExpanded] = useState(false);
   const hubRef = useRef<signalR.HubConnection | null>(null);
 
   useEffect(() => {
@@ -421,62 +423,94 @@ export const ItemDetailPage: React.FC = () => {
         </div>
       )}
 
-      {/* In-App 1-1 Private Chat */}
+      {/* Floating In-App 1-1 Private Chat (Thu nhỏ / Phóng to) */}
       {isAuthenticated && (
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 md:p-8 space-y-4 shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-              <MessageCircle className="w-5 h-5 text-blue-600" />
-              Nhắn tin trực tiếp 1-1 (Bảo mật SĐT cá nhân)
-            </h2>
-            <span className="text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full font-semibold">
-              Realtime SignalR
-            </span>
-          </div>
-
-          <div className="h-56 overflow-y-auto bg-slate-50 rounded-2xl p-4 space-y-2.5 border border-slate-100">
-            {chatMessages.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-xs text-slate-400">
-                Chưa có tin nhắn nào. Hãy nhắn tin để hẹn gặp trao trả mà không cần lộ SĐT!
-              </div>
-            ) : (
-              chatMessages.map((m, idx) => {
-                const isMe = m.senderID === user?.userID;
-                return (
-                  <div key={idx} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
-                    <span className="text-[10px] text-slate-400 mb-0.5 px-1">{m.senderName}</span>
-                    <div
-                      className={`max-w-[75%] px-3.5 py-2 rounded-2xl text-xs ${
-                        isMe
-                          ? 'bg-blue-600 text-white rounded-br-sm'
-                          : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'
-                      }`}
-                    >
-                      {m.message}
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
-
-          <form onSubmit={handleSendChat} className="flex items-center gap-2">
-            <input
-              type="text"
-              value={chatInput}
-              onChange={(e) => setChatInput(e.target.value)}
-              placeholder="Nhập tin nhắn hẹn gặp hoặc hỏi thêm thông tin..."
-              className="flex-1 text-xs p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
-            />
+        <div className="fixed bottom-5 left-5 z-50">
+          {!chatOpen ? (
             <button
-              type="submit"
-              disabled={!chatInput.trim()}
-              className="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition disabled:opacity-50 flex items-center gap-1.5"
+              type="button"
+              onClick={() => setChatOpen(true)}
+              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-full shadow-2xl transition transform hover:scale-105 text-xs font-bold"
             >
-              <Send className="w-3.5 h-3.5" />
-              Gửi
+              <MessageCircle className="w-5 h-5" />
+              Chat 1-1 ({chatMessages.length})
             </button>
-          </form>
+          ) : (
+            <div className={`bg-white rounded-3xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden transition-all duration-200 ${
+              chatExpanded ? 'w-[360px] sm:w-[460px] h-[540px]' : 'w-[320px] sm:w-[360px] h-[400px]'
+            }`}>
+              <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-3 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <MessageCircle className="w-4 h-4" />
+                  <div>
+                    <div className="text-xs font-bold">Chat 1-1 với người đăng</div>
+                    <div className="text-[10px] text-blue-100">Realtime SignalR • Bảo mật SĐT</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setChatExpanded(!chatExpanded)}
+                    title={chatExpanded ? 'Thu nhỏ' : 'Phóng to'}
+                    className="px-2 py-1 text-[10px] font-bold bg-white/20 hover:bg-white/30 rounded-lg transition"
+                  >
+                    {chatExpanded ? 'Thu nhỏ' : 'Phóng to'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setChatOpen(false)}
+                    title="Đóng"
+                    className="px-2 py-1 text-[10px] font-bold bg-white/20 hover:bg-white/30 rounded-lg transition"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex-1 overflow-y-auto bg-slate-50 p-3.5 space-y-2.5">
+                {chatMessages.length === 0 ? (
+                  <div className="h-full flex items-center justify-center text-center text-xs text-slate-400 px-4">
+                    Chưa có tin nhắn nào. Hãy nhắn tin để hẹn gặp trao trả mà không cần lộ SĐT!
+                  </div>
+                ) : (
+                  chatMessages.map((m, idx) => {
+                    const isMe = m.senderID === user?.userID;
+                    return (
+                      <div key={idx} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
+                        <span className="text-[10px] text-slate-400 mb-0.5 px-1">{m.senderName}</span>
+                        <div
+                          className={`max-w-[80%] px-3 py-2 rounded-2xl text-xs ${
+                            isMe
+                              ? 'bg-blue-600 text-white rounded-br-sm'
+                              : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'
+                          }`}
+                        >
+                          {m.message}
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+
+              <form onSubmit={handleSendChat} className="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                <input
+                  type="text"
+                  value={chatInput}
+                  onChange={(e) => setChatInput(e.target.value)}
+                  placeholder="Nhập tin nhắn..."
+                  className="flex-1 text-xs p-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+                />
+                <button
+                  type="submit"
+                  disabled={!chatInput.trim()}
+                  className="p-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition disabled:opacity-50"
+                >
+                  <Send className="w-4 h-4" />
+                </button>
+              </form>
+            </div>
+          )}
         </div>
       )}
 
