@@ -491,6 +491,9 @@ export const CreateItemPage: React.FC = () => {
                   <div className="text-indigo-800">
                     Màu sắc: <strong>{visionResult.detectedColor}</strong> • Danh mục: <strong>{visionResult.suggestedCategoryName}</strong>
                   </div>
+                  <div className="text-[11px] text-indigo-600 font-medium">
+                    ✓ Đã tự động điền Tiêu đề, Mô tả và Danh mục phù hợp
+                  </div>
                 </div>
               )}
             </div>
