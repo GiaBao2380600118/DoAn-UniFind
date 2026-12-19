@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using UniFind.API.Data;
 using UniFind.API.DTOs.Items;
+using UniFind.API.Hubs;
 using UniFind.API.Models.Entities;
 using UniFind.API.Services.Interfaces;
 
@@ -10,11 +12,13 @@ namespace UniFind.API.Services.Implementations
     {
         private readonly UniFindDbContext _context;
         private readonly IEmailService _emailService;
+        private readonly IHubContext<UniFindHub> _hubContext;
 
-        public ItemService(UniFindDbContext context, IEmailService emailService)
+        public ItemService(UniFindDbContext context, IEmailService emailService, IHubContext<UniFindHub> hubContext)
         {
             _context = context;
             _emailService = emailService;
+            _hubContext = hubContext;
         }
 
         public async Task<PagedResult<ItemDto>> GetItemsAsync(ItemFilterDto filter)
@@ -187,7 +191,7 @@ namespace UniFind.API.Services.Implementations
             var matches = await GetSmartMatchesAsync(item.ItemID);
             foreach (var m in matches.Where(x => x.MatchScore >= 50).Take(3))
             {
-                _context.Notifications.Add(new Notification
+                var matchNoti = new Notification
                 {
                     UserID = m.Item.UserID,
                     Title = "Tìm thấy đồ khớp với bài đăng của bạn!",
@@ -195,6 +199,18 @@ namespace UniFind.API.Services.Implementations
                     LinkUrl = $"/items/{item.ItemID}",
                     Type = "MatchSuggestion",
                     CreatedAt = DateTime.UtcNow
+                };
+                _context.Notifications.Add(matchNoti);
+
+                await _hubContext.Clients.Group($"user_{m.Item.UserID}").SendAsync("ReceiveNotification", new
+                {
+                    matchNoti.NotificationID,
+                    matchNoti.Title,
+                    matchNoti.Message,
+                    matchNoti.LinkUrl,
+                    matchNoti.IsRead,
+                    matchNoti.Type,
+                    matchNoti.CreatedAt
                 });
 
                 var targetUser = await _context.Users.FindAsync(m.Item.UserID);

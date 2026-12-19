@@ -47,19 +47,21 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-// 4. Cấu hình CORS cho Frontend React (hỗ trợ cả Vite port 5173 và React 3000)
+// 4. Cấu hình CORS cho Frontend React & SignalR WebSockets
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
     {
-        policy.AllowAnyOrigin()
+        policy.SetIsOriginAllowed(_ => true)
               .AllowAnyHeader()
-              .AllowAnyMethod();
+              .AllowAnyMethod()
+              .AllowCredentials();
     });
 });
 
-// 5. Cấu hình Controllers và JSON Formatter
+// 5. Cấu hình Controllers và SignalR Realtime
 builder.Services.AddControllers();
+builder.Services.AddSignalR();
 
 // 6. Cấu hình Swagger kèm nút 'Authorize' hỗ trợ Bearer Token
 builder.Services.AddEndpointsApiExplorer();
@@ -128,5 +130,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHub<UniFind.API.Hubs.UniFindHub>("/hubs/unifind");
 
 app.Run();

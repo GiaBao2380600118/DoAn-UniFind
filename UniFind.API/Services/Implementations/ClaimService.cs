@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using UniFind.API.Data;
 using UniFind.API.DTOs.Claims;
+using UniFind.API.Hubs;
 using UniFind.API.Models.Entities;
 using UniFind.API.Services.Interfaces;
 
@@ -10,11 +12,13 @@ namespace UniFind.API.Services.Implementations
     {
         private readonly UniFindDbContext _context;
         private readonly IEmailService _emailService;
+        private readonly IHubContext<UniFindHub> _hubContext;
 
-        public ClaimService(UniFindDbContext context, IEmailService emailService)
+        public ClaimService(UniFindDbContext context, IEmailService emailService, IHubContext<UniFindHub> hubContext)
         {
             _context = context;
             _emailService = emailService;
+            _hubContext = hubContext;
         }
 
         public async Task<ClaimDto?> CreateClaimAsync(CreateClaimDto dto, int userId)
@@ -44,7 +48,7 @@ namespace UniFind.API.Services.Implementations
             }
 
             // Tạo thông báo cho người đăng bài
-            _context.Notifications.Add(new Notification
+            var newNoti = new Notification
             {
                 UserID = item.UserID,
                 Title = "Có yêu cầu nhận đồ mới",
@@ -52,9 +56,22 @@ namespace UniFind.API.Services.Implementations
                 LinkUrl = $"/items/{item.ItemID}",
                 Type = "NewClaim",
                 CreatedAt = DateTime.UtcNow
-            });
+            };
+            _context.Notifications.Add(newNoti);
 
             await _context.SaveChangesAsync();
+
+            // Đẩy thông báo Realtime qua SignalR
+            await _hubContext.Clients.Group($"user_{item.UserID}").SendAsync("ReceiveNotification", new
+            {
+                newNoti.NotificationID,
+                newNoti.Title,
+                newNoti.Message,
+                newNoti.LinkUrl,
+                newNoti.IsRead,
+                newNoti.Type,
+                newNoti.CreatedAt
+            });
 
             var user = await _context.Users.FindAsync(userId);
             return new ClaimDto

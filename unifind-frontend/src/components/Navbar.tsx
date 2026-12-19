@@ -2,8 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   MapPin, PlusCircle, User, LogOut, ShieldCheck, 
-  Bell, Check, Menu, X, ExternalLink 
+  Bell, Check, Menu, X 
 } from 'lucide-react';
+import * as signalR from '@microsoft/signalr';
 import { useAuth } from '../contexts/AuthContext';
 import api from '../services/api';
 import type { NotificationItem } from '../types';
@@ -17,6 +18,7 @@ export const Navbar: React.FC = () => {
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [notiOpen, setNotiOpen] = useState(false);
+  const [toastNoti, setToastNoti] = useState<NotificationItem | null>(null);
   const notiRef = useRef<HTMLDivElement>(null);
 
   const fetchNotifications = async () => {
@@ -32,9 +34,28 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     fetchNotifications();
-    const interval = setInterval(fetchNotifications, 15000); // Poll every 15s
-    return () => clearInterval(interval);
-  }, [isAuthenticated]);
+    if (!isAuthenticated || !user?.userID) return;
+
+    const connection = new signalR.HubConnectionBuilder()
+      .withUrl('http://localhost:5031/hubs/unifind')
+      .withAutomaticReconnect()
+      .build();
+
+    connection.start()
+      .then(() => connection.invoke('JoinUserGroup', user.userID))
+      .catch(() => { /* ignore */ });
+
+    connection.on('ReceiveNotification', (noti: NotificationItem) => {
+      setNotifications((prev) => [noti, ...prev]);
+      setUnreadCount((prev) => prev + 1);
+      setToastNoti(noti);
+      setTimeout(() => setToastNoti(null), 6000);
+    });
+
+    return () => {
+      connection.stop().catch(() => { /* ignore */ });
+    };
+  }, [isAuthenticated, user?.userID]);
 
   // Click outside to close noti dropdown
   useEffect(() => {
@@ -79,7 +100,25 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <>
+      {toastNoti && (
+        <div
+          onClick={() => {
+            if (toastNoti.linkUrl) navigate(toastNoti.linkUrl);
+            setToastNoti(null);
+          }}
+          className="fixed top-20 right-5 z-[60] max-w-sm bg-white border-l-4 border-indigo-600 rounded-2xl shadow-2xl p-4 cursor-pointer animate-bounce"
+        >
+          <div className="flex items-start gap-3">
+            <Bell className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <div className="text-xs font-bold text-slate-900">{toastNoti.title}</div>
+              <div className="text-xs text-slate-600 line-clamp-2">{toastNoti.message}</div>
+            </div>
+          </div>
+        </div>
+      )}
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -310,5 +349,6 @@ export const Navbar: React.FC = () => {
         </div>
       )}
     </header>
+    </>
   );
 };

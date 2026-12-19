@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import * as signalR from '@microsoft/signalr';
 import { 
   MapPin, Calendar, Tag, ShieldCheck, ArrowLeft, Send, 
-  AlertCircle, CheckCircle2, User, Lock, Phone, AlertTriangle 
+  AlertCircle, CheckCircle2, User, Lock, MessageCircle 
 } from 'lucide-react';
 import api from '../services/api';
 import type { Item, Claim } from '../types';
@@ -34,6 +35,47 @@ export const ItemDetailPage: React.FC = () => {
     matchScore: number;
     matchReasons: string[];
   }[]>([]);
+
+  // In-App 1-1 Chat State
+  const [chatMessages, setChatMessages] = useState<{
+    senderID: number;
+    senderName: string;
+    message: string;
+    sentAt: string;
+  }[]>([]);
+  const [chatInput, setChatInput] = useState('');
+  const hubRef = useRef<signalR.HubConnection | null>(null);
+
+  useEffect(() => {
+    if (!id || !isAuthenticated) return;
+    const conn = new signalR.HubConnectionBuilder()
+      .withUrl('http://localhost:5031/hubs/unifind')
+      .withAutomaticReconnect()
+      .build();
+
+    conn.start()
+      .then(() => conn.invoke('JoinItemChat', Number(id)))
+      .catch(() => { /* ignore */ });
+
+    conn.on('LoadChatHistory', (history) => setChatMessages(history || []));
+    conn.on('ReceiveItemMessage', (msg) => setChatMessages((prev) => [...prev, msg]));
+
+    hubRef.current = conn;
+    return () => {
+      conn.stop().catch(() => { /* ignore */ });
+    };
+  }, [id, isAuthenticated]);
+
+  const handleSendChat = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!chatInput.trim() || !hubRef.current || !user) return;
+    try {
+      await hubRef.current.invoke('SendItemMessage', Number(id), user.userID, user.fullName, chatInput.trim());
+      setChatInput('');
+    } catch {
+      alert('Không thể gửi tin nhắn lúc này.');
+    }
+  };
 
   const handleReviewClaim = async (claimId: number, status: 'Approved' | 'Rejected') => {
     const note = status === 'Approved'
@@ -376,6 +418,65 @@ export const ItemDetailPage: React.FC = () => {
               </Link>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* In-App 1-1 Private Chat */}
+      {isAuthenticated && (
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 md:p-8 space-y-4 shadow-sm">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <MessageCircle className="w-5 h-5 text-blue-600" />
+              Nhắn tin trực tiếp 1-1 (Bảo mật SĐT cá nhân)
+            </h2>
+            <span className="text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full font-semibold">
+              Realtime SignalR
+            </span>
+          </div>
+
+          <div className="h-56 overflow-y-auto bg-slate-50 rounded-2xl p-4 space-y-2.5 border border-slate-100">
+            {chatMessages.length === 0 ? (
+              <div className="h-full flex items-center justify-center text-xs text-slate-400">
+                Chưa có tin nhắn nào. Hãy nhắn tin để hẹn gặp trao trả mà không cần lộ SĐT!
+              </div>
+            ) : (
+              chatMessages.map((m, idx) => {
+                const isMe = m.senderID === user?.userID;
+                return (
+                  <div key={idx} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
+                    <span className="text-[10px] text-slate-400 mb-0.5 px-1">{m.senderName}</span>
+                    <div
+                      className={`max-w-[75%] px-3.5 py-2 rounded-2xl text-xs ${
+                        isMe
+                          ? 'bg-blue-600 text-white rounded-br-sm'
+                          : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'
+                      }`}
+                    >
+                      {m.message}
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          <form onSubmit={handleSendChat} className="flex items-center gap-2">
+            <input
+              type="text"
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              placeholder="Nhập tin nhắn hẹn gặp hoặc hỏi thêm thông tin..."
+              className="flex-1 text-xs p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+            />
+            <button
+              type="submit"
+              disabled={!chatInput.trim()}
+              className="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition disabled:opacity-50 flex items-center gap-1.5"
+            >
+              <Send className="w-3.5 h-3.5" />
+              Gửi
+            </button>
+          </form>
         </div>
       )}
 
