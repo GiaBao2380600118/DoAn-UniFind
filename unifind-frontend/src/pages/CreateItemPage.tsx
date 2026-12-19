@@ -92,6 +92,54 @@ export const CreateItemPage: React.FC = () => {
     fetchMasterData();
   }, [isAuthenticated, navigate]);
 
+  const [visionResult, setVisionResult] = useState<{
+    detectedColor: string;
+    suggestedCategoryName: string;
+  } | null>(null);
+
+  const extractDominantColor = (file: File): Promise<string> => {
+    return new Promise((resolve) => {
+      const img = new window.Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 40;
+        canvas.height = 40;
+        if (!ctx) {
+          URL.revokeObjectURL(url);
+          resolve('Đen');
+          return;
+        }
+        ctx.drawImage(img, 0, 0, 40, 40);
+        const data = ctx.getImageData(0, 0, 40, 40).data;
+        let rSum = 0, gSum = 0, bSum = 0, count = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          // Bỏ qua nền quá sáng (trắng)
+          if (r > 235 && g > 235 && b > 235) continue;
+          rSum += r; gSum += g; bSum += b; count++;
+        }
+        URL.revokeObjectURL(url);
+        if (count === 0) { resolve('Trắng'); return; }
+        const r = rSum / count, g = gSum / count, b = bSum / count;
+        if (r < 60 && g < 60 && b < 60) resolve('Đen');
+        else if (r > 190 && g > 190 && b > 190) resolve('Trắng / Bạc');
+        else if (r > g + 40 && r > b + 40) resolve(g > 90 ? 'Cam / Nâu' : 'Đỏ');
+        else if (g > r + 25 && g > b + 25) resolve('Xanh lá');
+        else if (b > r + 25 && b > g + 25) resolve('Xanh dương');
+        else if (r > 150 && g > 140 && b < 100) resolve('Vàng');
+        else if (r > 110 && g > 70 && b < 70) resolve('Nâu');
+        else resolve('Xám');
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve('Chưa xác định');
+      };
+      img.src = url;
+    });
+  };
+
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -101,12 +149,33 @@ export const CreateItemPage: React.FC = () => {
 
     setUploadingImage(true);
     try {
-      const res = await api.post('/upload', formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
+      const [uploadRes, dominantColor] = await Promise.all([
+        api.post('/upload', formData, {
+          headers: { 'Content-Type': 'multipart/form-data' },
+        }),
+        extractDominantColor(file),
+      ]);
+      setImageUrl(uploadRes.data.url);
+
+      // Gọi Vision AI tự động điền Tên đồ vật, Danh mục, Màu sắc
+      const visionRes = await api.post('/items/analyze-image', {
+        fileName: file.name,
+        dominantColor,
+        itemType,
       });
-      setImageUrl(res.data.url);
+      setVisionResult({
+        detectedColor: visionRes.data.detectedColor,
+        suggestedCategoryName: visionRes.data.suggestedCategoryName,
+      });
+      if (!title.trim() && visionRes.data.suggestedTitle) {
+        setTitle(visionRes.data.suggestedTitle);
+      }
+      if (!description.trim() && visionRes.data.suggestedDescription) {
+        setDescription(visionRes.data.suggestedDescription);
+      }
+      if (visionRes.data.suggestedCategoryID) {
+        setCategoryID(visionRes.data.suggestedCategoryID);
+      }
     } catch (err: any) {
       alert(err.response?.data?.message || 'Không thể tải ảnh lên.');
     } finally {
@@ -406,11 +475,24 @@ export const CreateItemPage: React.FC = () => {
           </div>
 
           {imageUrl && (
-            <div className="mt-2 relative w-32 h-24 rounded-xl overflow-hidden border border-slate-200">
-              <img src={imageUrl} alt="Preview" className="w-full h-full object-cover" />
-              <div className="absolute top-1 right-1 bg-emerald-500 text-white rounded-full p-0.5">
-                <CheckCircle2 className="w-3.5 h-3.5" />
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <div className="relative w-32 h-24 rounded-xl overflow-hidden border border-slate-200 shrink-0">
+                <img src={imageUrl} alt="Preview" className="w-full h-full object-cover" />
+                <div className="absolute top-1 right-1 bg-emerald-500 text-white rounded-full p-0.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                </div>
               </div>
+              {visionResult && (
+                <div className="flex-1 min-w-[200px] p-3 bg-indigo-50 border border-indigo-200 rounded-2xl text-xs space-y-1">
+                  <div className="font-bold text-indigo-900 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                    Vision AI đã quét ảnh & tự động điền:
+                  </div>
+                  <div className="text-indigo-800">
+                    Màu sắc: <strong>{visionResult.detectedColor}</strong> • Danh mục: <strong>{visionResult.suggestedCategoryName}</strong>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

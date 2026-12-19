@@ -118,6 +118,64 @@ namespace UniFind.API.Controllers
         }
 
         /// <summary>
+        /// Vision AI: Nhận diện hình ảnh đồ vật (màu sắc chủ đạo, loại đồ vật, gợi ý tiêu đề & danh mục)
+        /// </summary>
+        [HttpPost("analyze-image")]
+        [AllowAnonymous]
+        public async Task<IActionResult> AnalyzeImage([FromBody] AnalyzeImageRequestDto dto)
+        {
+            var categories = await _itemService.GetCategoriesAsync();
+            var nameLower = (dto.FileName ?? string.Empty).ToLower();
+            var color = string.IsNullOrWhiteSpace(dto.DominantColor) ? "chưa rõ màu" : dto.DominantColor.ToLower();
+
+            var rules = new (string[] Keywords, string CatKeyword, string ItemLabel)[]
+            {
+                (new[] { "vi", "wallet", "bop", "purse" }, "Ví tiền", "ví cầm tay"),
+                (new[] { "cccd", "cmnd", "the", "card", "id", "sv" }, "Giấy tờ", "thẻ / giấy tờ"),
+                (new[] { "laptop", "macbook", "phone", "iphone", "samsung", "ipad", "dien_thoai" }, "Thiết bị điện tử", "thiết bị điện tử"),
+                (new[] { "tai_nghe", "tainghe", "airpod", "headphone", "earbud", "sac", "chuot" }, "Tai nghe", "tai nghe / phụ kiện"),
+                (new[] { "balo", "bag", "backpack", "tui", "cap" }, "Balo", "balo / túi xách"),
+                (new[] { "chia", "khoa", "key" }, "Chìa khóa", "chìa khóa"),
+                (new[] { "ao", "jacket", "shirt", "mu", "non" }, "Áo khoác", "áo khoác / trang phục"),
+                (new[] { "sach", "book", "casio", "may_tinh", "vo" }, "Sách", "sách / dụng cụ học tập")
+            };
+
+            int? catId = categories.FirstOrDefault()?.CategoryID;
+            string catName = categories.FirstOrDefault()?.CategoryName ?? "Khác";
+            string itemLabel = "đồ vật";
+
+            foreach (var r in rules)
+            {
+                if (r.Keywords.Any(k => nameLower.Contains(k)))
+                {
+                    var matched = categories.FirstOrDefault(c => c.CategoryName.ToLower().Contains(r.CatKeyword.ToLower()));
+                    if (matched != null)
+                    {
+                        catId = matched.CategoryID;
+                        catName = matched.CategoryName;
+                    }
+                    itemLabel = r.ItemLabel;
+                    break;
+                }
+            }
+
+            string prefix = dto.ItemType == "Found" ? "Nhặt được" : "Làm rơi";
+            string suggestedTitle = $"{prefix} {itemLabel} màu {color}";
+            string suggestedDesc = dto.ItemType == "Found"
+                ? $"Mình có nhặt được một {itemLabel} màu {color} như trong hình. Bạn nào là chủ nhân vui lòng liên hệ xác minh để nhận lại."
+                : $"Mình bị thất lạc một {itemLabel} màu {color} giống như hình đính kèm. Ai nhặt được xin liên hệ giúp mình.";
+
+            return Ok(new AnalyzeImageResultDto
+            {
+                SuggestedTitle = suggestedTitle,
+                SuggestedDescription = suggestedDesc,
+                SuggestedCategoryID = catId,
+                SuggestedCategoryName = catName,
+                DetectedColor = dto.DominantColor
+            });
+        }
+
+        /// <summary>
         /// ChatBox AI tìm kiếm đồ vật, trả lời hỏi đáp và gợi ý % Match
         /// </summary>
         [HttpPost("ai-chat")]

@@ -133,5 +133,21 @@ namespace UniFind.API.DTOs.Items
         public string Reply { get; set; } = string.Empty;
         public List<AiChatMatchDto> Matches { get; set; } = new List<AiChatMatchDto>();
     }
+
+    public class AnalyzeImageRequestDto
+    {
+        public string FileName { get; set; } = string.Empty;
+        public string DominantColor { get; set; } = "Chưa xác định";
+        public string ItemType { get; set; } = "Lost";
+    }
+
+    public class AnalyzeImageResultDto
+    {
+        public string SuggestedTitle { get; set; } = string.Empty;
+        public string SuggestedDescription { get; set; } = string.Empty;
+        public int? SuggestedCategoryID { get; set; }
+        public string SuggestedCategoryName { get; set; } = string.Empty;
+        public string DetectedColor { get; set; } = string.Empty;
+    }
 }
 
