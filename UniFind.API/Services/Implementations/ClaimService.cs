@@ -9,10 +9,12 @@ namespace UniFind.API.Services.Implementations
     public class ClaimService : IClaimService
     {
         private readonly UniFindDbContext _context;
+        private readonly IEmailService _emailService;
 
-        public ClaimService(UniFindDbContext context)
+        public ClaimService(UniFindDbContext context, IEmailService emailService)
         {
             _context = context;
+            _emailService = emailService;
         }
 
         public async Task<ClaimDto?> CreateClaimAsync(CreateClaimDto dto, int userId)
@@ -172,6 +174,7 @@ namespace UniFind.API.Services.Implementations
         {
             var claim = await _context.Claims
                 .Include(c => c.Item)
+                .Include(c => c.User)
                 .FirstOrDefaultAsync(c => c.ClaimID == claimId);
 
             if (claim == null) return false;
@@ -197,6 +200,17 @@ namespace UniFind.API.Services.Implementations
             });
 
             await _context.SaveChangesAsync();
+
+            // Gửi Email thông báo tự động khi Claim được chấp thuận
+            if (dto.Status == "Approved" && !string.IsNullOrWhiteSpace(claim.User?.Email))
+            {
+                await _emailService.SendEmailAsync(
+                    claim.User.Email,
+                    $"[UniFind] Yêu cầu nhận đồ '{claim.Item?.Title}' đã được chấp thuận",
+                    $"<h3>Xin chào {claim.User.FullName},</h3><p>{msg}</p><p>Trân trọng,<br/>Hệ thống UniFind</p>"
+                );
+            }
+
             return true;
         }
 
@@ -253,6 +267,17 @@ namespace UniFind.API.Services.Implementations
             }
 
             await _context.SaveChangesAsync();
+
+            // Gửi Email thông báo tự động khi Claim được chấp thuận
+            if (dto.Status == "Approved" && !string.IsNullOrWhiteSpace(claim.User?.Email))
+            {
+                await _emailService.SendEmailAsync(
+                    claim.User.Email,
+                    $"[UniFind] Yêu cầu nhận đồ '{claim.Item?.Title}' đã được chấp thuận",
+                    $"<h3>Xin chào {claim.User.FullName},</h3><p>{msg}</p><p>Trân trọng,<br/>Hệ thống UniFind</p>"
+                );
+            }
+
             return true;
         }
     }

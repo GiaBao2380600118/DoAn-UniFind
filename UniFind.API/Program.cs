@@ -20,6 +20,7 @@ builder.Services.AddScoped<JwtHelper>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IItemService, ItemService>();
 builder.Services.AddScoped<IClaimService, ClaimService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 // 3. Cấu hình JWT Authentication
 var jwtSettings = builder.Configuration.GetSection("Jwt");

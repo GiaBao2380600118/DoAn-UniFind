@@ -9,10 +9,12 @@ namespace UniFind.API.Services.Implementations
     public class ItemService : IItemService
     {
         private readonly UniFindDbContext _context;
+        private readonly IEmailService _emailService;
 
-        public ItemService(UniFindDbContext context)
+        public ItemService(UniFindDbContext context, IEmailService emailService)
         {
             _context = context;
+            _emailService = emailService;
         }
 
         public async Task<PagedResult<ItemDto>> GetItemsAsync(ItemFilterDto filter)
@@ -180,6 +182,35 @@ namespace UniFind.API.Services.Implementations
 
             _context.Items.Add(item);
             await _context.SaveChangesAsync();
+
+            // Tự động quét AI Match và gửi thông báo + Email nếu có bài khớp >= 50%
+            var matches = await GetSmartMatchesAsync(item.ItemID);
+            foreach (var m in matches.Where(x => x.MatchScore >= 50).Take(3))
+            {
+                _context.Notifications.Add(new Notification
+                {
+                    UserID = m.Item.UserID,
+                    Title = "Tìm thấy đồ khớp với bài đăng của bạn!",
+                    Message = $"Hệ thống phát hiện bài đăng '{item.Title}' khớp {m.MatchScore}% với bài '{m.Item.Title}'.",
+                    LinkUrl = $"/items/{item.ItemID}",
+                    Type = "MatchSuggestion",
+                    CreatedAt = DateTime.UtcNow
+                });
+
+                var targetUser = await _context.Users.FindAsync(m.Item.UserID);
+                if (!string.IsNullOrWhiteSpace(targetUser?.Email))
+                {
+                    await _emailService.SendEmailAsync(
+                        targetUser.Email,
+                        $"[UniFind] Phát hiện đồ khớp {m.MatchScore}%: {item.Title}",
+                        $"<h3>Xin chào {targetUser.FullName},</h3><p>Hệ thống UniFind vừa phát hiện bài đăng mới <b>{item.Title}</b> khớp <b>{m.MatchScore}%</b> với bài đăng của bạn.</p><p>Vui lòng truy cập hệ thống để kiểm tra và xác nhận.</p>"
+                    );
+                }
+            }
+            if (matches.Any(x => x.MatchScore >= 50))
+            {
+                await _context.SaveChangesAsync();
+            }
 
             // Lấy lại kèm thông tin liên quan
             return (await GetItemByIdAsync(item.ItemID, userId, null))!;
