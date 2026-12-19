@@ -267,17 +267,6 @@ namespace UniFind.API.Services.Implementations
             }
 
             await _context.SaveChangesAsync();
-
-            // Gửi Email thông báo tự động khi Claim được chấp thuận
-            if (dto.Status == "Approved" && !string.IsNullOrWhiteSpace(claim.User?.Email))
-            {
-                await _emailService.SendEmailAsync(
-                    claim.User.Email,
-                    $"[UniFind] Yêu cầu nhận đồ '{claim.Item?.Title}' đã được chấp thuận",
-                    $"<h3>Xin chào {claim.User.FullName},</h3><p>{msg}</p><p>Trân trọng,<br/>Hệ thống UniFind</p>"
-                );
-            }
-
             return true;
         }
     }
