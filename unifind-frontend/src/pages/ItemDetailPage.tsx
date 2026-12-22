@@ -471,7 +471,7 @@ export const ItemDetailPage: React.FC = () => {
               className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-full shadow-2xl transition transform hover:scale-105 text-xs font-bold"
             >
               <MessageCircle className="w-5 h-5" />
-              Chat 1-1 ({chatMessages.length})
+              ChatBox 11 ({chatMessages.length})
             </button>
           ) : (
             <div className={`bg-white rounded-3xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden transition-all duration-200 ${
@@ -481,7 +481,7 @@ export const ItemDetailPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <MessageCircle className="w-4 h-4" />
                   <div>
-                    <div className="text-xs font-bold">Chat 1-1 với người đăng</div>
+                    <div className="text-xs font-bold">ChatBox 11</div>
                     <div className="text-[10px] text-blue-100">Realtime SignalR • Bảo mật SĐT</div>
                   </div>
                 </div>
@@ -503,6 +503,19 @@ export const ItemDetailPage: React.FC = () => {
                     ✕
                   </button>
                 </div>
+              </div>
+
+              {/* Thanh hiển thị đang nhắn tin với ai */}
+              <div className="px-4 py-2 bg-blue-50 border-b border-blue-100 text-[11px] text-blue-900 flex items-center justify-between">
+                <span>
+                  Đang nhắn tin với:{' '}
+                  <strong>
+                    {isItemOwner
+                      ? (chatThreads.find((t) => t.participantID === selectedParticipantId)?.participantName || 'Chưa có người nhắn')
+                      : item.userFullName}
+                  </strong>
+                </span>
+                <span className="text-[10px] text-emerald-700 font-semibold">● Riêng tư 1-1</span>
               </div>
 
               <div className="flex-1 overflow-y-auto bg-slate-50 p-3.5 space-y-2.5">
