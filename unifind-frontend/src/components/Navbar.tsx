@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { 
   MapPin, PlusCircle, User, LogOut, ShieldCheck, 
-  Bell, Check, Menu, X 
+  Bell, Check, Menu, X, MessageCircle 
 } from 'lucide-react';
 import * as signalR from '@microsoft/signalr';
 import { useAuth } from '../contexts/AuthContext';
@@ -12,6 +12,7 @@ import type { NotificationItem } from '../types';
 export const Navbar: React.FC = () => {
   const { user, isAuthenticated, isAdminOrStaff, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Notification state
@@ -99,8 +100,35 @@ export const Navbar: React.FC = () => {
     navigate('/');
   };
 
+  const chatNotifications = notifications.filter((n) => n.type === 'ChatMessage' && !n.isRead);
+  const isItemDetailPage = location.pathname.startsWith('/items/') && location.pathname.length > 7;
+
   return (
     <>
+      {/* Bong bóng ChatBox 11 toàn cục bên phải màn hình (hiện trên mọi trang trừ trang chi tiết đã có khung chat) */}
+      {isAuthenticated && !isItemDetailPage && (
+        <button
+          type="button"
+          onClick={() => {
+            const latestChat = notifications.find((n) => n.type === 'ChatMessage');
+            if (latestChat?.linkUrl) {
+              navigate(latestChat.linkUrl);
+            } else {
+              navigate('/my-items');
+            }
+          }}
+          className="fixed bottom-20 right-5 z-50 flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-full shadow-2xl transition transform hover:scale-105 text-xs font-bold"
+        >
+          <MessageCircle className="w-5 h-5" />
+          <span>ChatBox 11</span>
+          {chatNotifications.length > 0 && (
+            <span className="ml-1 px-1.5 py-0.5 bg-rose-500 text-white text-[10px] rounded-full animate-pulse">
+              {chatNotifications.length} mới
+            </span>
+          )}
+        </button>
+      )}
+
       {toastNoti && (
         <div
           onClick={() => {
