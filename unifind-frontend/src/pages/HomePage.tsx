@@ -299,24 +299,24 @@ export const HomePage: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
-            <div className="w-8 h-8 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-sm">1</div>
-            <h3 className="font-bold text-sm text-slate-900">Đăng tin & AI Phân tích</h3>
+            <div className="w-8 h-8 rounded-xl bg-blue-700 text-white font-bold flex items-center justify-center text-sm">1</div>
+            <h3 className="font-bold text-sm text-slate-900">Đăng tin nhanh chóng</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Nhập mô tả đồ bị mất hoặc nhặt được. AI tự động trích xuất thuộc tính và giữ kín đặc điểm nhận dạng riêng tư.
+              Chọn báo mất hoặc nhặt được đồ, đính kèm hình ảnh và khu vực trong trường để mọi người dễ tìm thấy.
             </p>
           </div>
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
-            <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">2</div>
-            <h3 className="font-bold text-sm text-slate-900">AI Smart Match & Xác minh</h3>
+            <div className="w-8 h-8 rounded-xl bg-blue-700 text-white font-bold flex items-center justify-center text-sm">2</div>
+            <h3 className="font-bold text-sm text-slate-900">Tìm kiếm & Xác minh</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Hệ thống tự động gợi ý các bài đăng khớp nhau. Chủ nhân gửi bằng chứng đối chiếu để xác minh quyền sở hữu.
+              Tra cứu theo danh mục, địa điểm và gửi thông tin đối chiếu quyền sở hữu cho người giữ đồ hoặc cán bộ trường.
             </p>
           </div>
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
-            <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">3</div>
+            <div className="w-8 h-8 rounded-xl bg-blue-700 text-white font-bold flex items-center justify-center text-sm">3</div>
             <h3 className="font-bold text-sm text-slate-900">Bàn giao & Hoàn tất</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Người giữ đồ hoặc cán bộ phòng CTSV xác nhận trao trả, lập biên bản bàn giao và cập nhật trạng thái hoàn thành.
+              Nhận lại tài sản trực tiếp tại quầy quản lý hoặc hẹn gặp qua ChatBox 11 và xác nhận hoàn tất trên hệ thống.
             </p>
           </div>
         </div>

@@ -119,7 +119,7 @@ export const Navbar: React.FC = () => {
               <MessageCircle className="w-5 h-5" />
               <span>ChatBox 11</span>
               {chatNotifications.length > 0 && (
-                <span className="ml-1 px-1.5 py-0.5 bg-rose-500 text-white text-[10px] rounded-full animate-pulse">
+                <span className="ml-1 px-1.5 py-0.5 bg-rose-500 text-white text-[10px] rounded-full">
                   {chatNotifications.length} mới
                 </span>
               )}
