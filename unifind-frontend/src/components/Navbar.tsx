@@ -19,6 +19,7 @@ export const Navbar: React.FC = () => {
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [notiOpen, setNotiOpen] = useState(false);
+  const [globalChatOpen, setGlobalChatOpen] = useState(false);
   const [toastNoti, setToastNoti] = useState<NotificationItem | null>(null);
   const notiRef = useRef<HTMLDivElement>(null);
 
@@ -101,32 +102,82 @@ export const Navbar: React.FC = () => {
   };
 
   const chatNotifications = notifications.filter((n) => n.type === 'ChatMessage' && !n.isRead);
+  const allChatNotifications = notifications.filter((n) => n.type === 'ChatMessage');
   const isItemDetailPage = location.pathname.startsWith('/items/') && location.pathname.length > 7;
 
   return (
     <>
-      {/* Bong bóng ChatBox 11 toàn cục bên phải màn hình (hiện trên mọi trang trừ trang chi tiết đã có khung chat) */}
+      {/* Bong bóng & Cửa sổ ChatBox 11 toàn cục bên phải màn hình */}
       {isAuthenticated && !isItemDetailPage && (
-        <button
-          type="button"
-          onClick={() => {
-            const latestChat = notifications.find((n) => n.type === 'ChatMessage');
-            if (latestChat?.linkUrl) {
-              navigate(latestChat.linkUrl);
-            } else {
-              navigate('/my-items');
-            }
-          }}
-          className="fixed bottom-20 right-5 z-50 flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-full shadow-2xl transition transform hover:scale-105 text-xs font-bold"
-        >
-          <MessageCircle className="w-5 h-5" />
-          <span>ChatBox 11</span>
-          {chatNotifications.length > 0 && (
-            <span className="ml-1 px-1.5 py-0.5 bg-rose-500 text-white text-[10px] rounded-full animate-pulse">
-              {chatNotifications.length} mới
-            </span>
+        <div className="fixed bottom-20 right-5 z-50">
+          {!globalChatOpen ? (
+            <button
+              type="button"
+              onClick={() => setGlobalChatOpen(true)}
+              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-full shadow-2xl transition transform hover:scale-105 text-xs font-bold"
+            >
+              <MessageCircle className="w-5 h-5" />
+              <span>ChatBox 11</span>
+              {chatNotifications.length > 0 && (
+                <span className="ml-1 px-1.5 py-0.5 bg-rose-500 text-white text-[10px] rounded-full animate-pulse">
+                  {chatNotifications.length} mới
+                </span>
+              )}
+            </button>
+          ) : (
+            <div className="w-[340px] sm:w-[380px] h-[420px] bg-white rounded-3xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+              <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-3 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <MessageCircle className="w-4 h-4" />
+                  <div>
+                    <div className="text-xs font-bold">ChatBox 11</div>
+                    <div className="text-[10px] text-blue-100">Hội thoại riêng tư 1-1</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGlobalChatOpen(false)}
+                  className="px-2 py-1 text-[10px] font-bold bg-white/20 hover:bg-white/30 rounded-lg transition"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto bg-slate-50 p-3.5 space-y-2.5">
+                {allChatNotifications.length === 0 ? (
+                  <div className="h-full flex flex-col items-center justify-center text-center text-xs text-slate-400 px-4 space-y-2">
+                    <MessageCircle className="w-8 h-8 text-slate-300" />
+                    <p>Chưa có đoạn hội thoại nào. Hãy mở một bài đăng đồ vật để bắt đầu nhắn tin riêng 1-1!</p>
+                  </div>
+                ) : (
+                  allChatNotifications.map((c) => (
+                    <div
+                      key={c.notificationID}
+                      onClick={() => {
+                        setGlobalChatOpen(false);
+                        if (c.linkUrl) navigate(c.linkUrl);
+                      }}
+                      className="p-3 bg-white border border-slate-200 hover:border-blue-400 rounded-2xl cursor-pointer transition space-y-1 shadow-sm"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-blue-900">{c.title}</span>
+                        {!c.isRead && (
+                          <span className="text-[10px] bg-rose-100 text-rose-600 px-2 py-0.5 rounded-full font-bold">
+                            Mới
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-slate-600 line-clamp-2">{c.message}</p>
+                      <div className="text-[10px] text-blue-600 font-semibold pt-1">
+                        Bấm để trả lời trong hội thoại →
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
           )}
-        </button>
+        </div>
       )}
 
       {toastNoti && (
