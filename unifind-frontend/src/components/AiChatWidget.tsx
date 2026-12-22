@@ -96,7 +96,16 @@ export const AiChatWidget: React.FC = () => {
           onClick={() => setIsOpen(true)}
           className="flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white px-4 py-3 rounded-full shadow-lg transition text-xs font-bold"
         >
-          <Bot className="w-5 h-5" />
+          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C12 7.52285 7.52285 12 2 12C7.52285 12 12 16.4772 12 22C12 16.4772 16.4772 12 22 12C16.4772 12 12 7.52285 12 2Z" fill="url(#gemini_grad)" />
+            <defs>
+              <linearGradient id="gemini_grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#60A5FA" />
+                <stop offset="0.5" stopColor="#818CF8" />
+                <stop offset="1" stopColor="#C084FC" />
+              </linearGradient>
+            </defs>
+          </svg>
           <span>Hỗ trợ tìm đồ</span>
         </button>
       )}
@@ -108,7 +117,16 @@ export const AiChatWidget: React.FC = () => {
           <div className="bg-slate-800 text-white px-4 py-3.5 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
-                <Bot className="w-5 h-5" />
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C12 7.52285 7.52285 12 2 12C7.52285 12 12 16.4772 12 22C12 16.4772 16.4772 12 22 12C16.4772 12 12 7.52285 12 2Z" fill="url(#gemini_grad_hdr)" />
+                  <defs>
+                    <linearGradient id="gemini_grad_hdr" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#60A5FA" />
+                      <stop offset="0.5" stopColor="#818CF8" />
+                      <stop offset="1" stopColor="#C084FC" />
+                    </linearGradient>
+                  </defs>
+                </svg>
               </div>
               <div>
                 <div className="text-sm font-bold">
