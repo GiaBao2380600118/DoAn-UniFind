@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using Microsoft.AspNetCore.SignalR;
+using UniFind.API.Data;
 
 namespace UniFind.API.Hubs
 {
@@ -22,6 +23,13 @@ namespace UniFind.API.Hubs
 
     public class UniFindHub : Hub
     {
+        private readonly UniFindDbContext _context;
+
+        public UniFindHub(UniFindDbContext context)
+        {
+            _context = context;
+        }
+
         // Key: "{itemId}_{participantId}" -> Danh sách tin nhắn riêng tư 1-1 giữa Chủ bài đăng và Participant
         public static readonly ConcurrentDictionary<string, List<InAppChatMessage>> PrivateChats = new();
 
@@ -87,6 +95,26 @@ namespace UniFind.API.Hubs
             }
 
             await Clients.Group($"item_chat_{roomKey}").SendAsync("ReceiveItemMessage", chatMsg);
+
+            // Đẩy thông báo Realtime tới người nhận (dù họ đang ở bất kỳ trang nào)
+            var item = await _context.Items.FindAsync(itemId);
+            if (item != null)
+            {
+                int recipientId = (senderId == participantId) ? item.UserID : participantId;
+                if (recipientId != senderId)
+                {
+                    await Clients.Group($"user_{recipientId}").SendAsync("ReceiveNotification", new
+                    {
+                        NotificationID = (int)(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() % int.MaxValue),
+                        Title = $"💬 Tin nhắn mới từ {senderName}",
+                        Message = chatMsg.Message,
+                        LinkUrl = $"/items/{itemId}",
+                        IsRead = false,
+                        Type = "ChatMessage",
+                        CreatedAt = DateTime.UtcNow
+                    });
+                }
+            }
         }
     }
 }

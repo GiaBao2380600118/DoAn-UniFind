@@ -461,9 +461,9 @@ export const ItemDetailPage: React.FC = () => {
         </div>
       )}
 
-      {/* Floating In-App 1-1 Private Chat (Thu nhỏ / Phóng to) */}
+      {/* Floating ChatBox 11 bên phải màn hình (Thu nhỏ / Phóng to) */}
       {isAuthenticated && (
-        <div className="fixed bottom-5 left-5 z-50">
+        <div className="fixed bottom-20 right-5 z-50">
           {!chatOpen ? (
             <button
               type="button"
