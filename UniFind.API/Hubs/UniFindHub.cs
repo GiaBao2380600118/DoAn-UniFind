@@ -6,51 +6,87 @@ namespace UniFind.API.Hubs
     public class InAppChatMessage
     {
         public int ItemID { get; set; }
+        public int ParticipantID { get; set; } // ID của người đang tìm / người nhắn tới chủ bài đăng
         public int SenderID { get; set; }
         public string SenderName { get; set; } = string.Empty;
         public string Message { get; set; } = string.Empty;
         public DateTime SentAt { get; set; } = DateTime.UtcNow;
     }
 
+    public class ChatThreadSummary
+    {
+        public int ParticipantID { get; set; }
+        public string ParticipantName { get; set; } = string.Empty;
+        public string LastMessage { get; set; } = string.Empty;
+    }
+
     public class UniFindHub : Hub
     {
-        // Lưu trữ tin nhắn chat 1-1 theo từng bài đăng
-        public static readonly ConcurrentDictionary<int, List<InAppChatMessage>> ChatHistory = new();
+        // Key: "{itemId}_{participantId}" -> Danh sách tin nhắn riêng tư 1-1 giữa Chủ bài đăng và Participant
+        public static readonly ConcurrentDictionary<string, List<InAppChatMessage>> PrivateChats = new();
 
         public async Task JoinUserGroup(int userId)
         {
             await Groups.AddToGroupAsync(Context.ConnectionId, $"user_{userId}");
         }
 
-        public async Task JoinItemChat(int itemId)
+        public async Task JoinPrivateItemChat(int itemId, int participantId)
         {
-            await Groups.AddToGroupAsync(Context.ConnectionId, $"item_chat_{itemId}");
-            if (ChatHistory.TryGetValue(itemId, out var history))
+            string roomKey = $"{itemId}_{participantId}";
+            await Groups.AddToGroupAsync(Context.ConnectionId, $"item_chat_{roomKey}");
+            if (PrivateChats.TryGetValue(roomKey, out var history))
             {
                 await Clients.Caller.SendAsync("LoadChatHistory", history);
             }
+            else
+            {
+                await Clients.Caller.SendAsync("LoadChatHistory", new List<InAppChatMessage>());
+            }
         }
 
-        public async Task SendItemMessage(int itemId, int senderId, string senderName, string message)
+        public async Task GetItemChatThreads(int itemId)
+        {
+            string prefix = $"{itemId}_";
+            var threads = PrivateChats
+                .Where(kv => kv.Key.StartsWith(prefix) && kv.Value.Count > 0)
+                .Select(kv =>
+                {
+                    var lastMsg = kv.Value.Last();
+                    var firstOtherMsg = kv.Value.FirstOrDefault(m => m.SenderID == m.ParticipantID) ?? lastMsg;
+                    return new ChatThreadSummary
+                    {
+                        ParticipantID = lastMsg.ParticipantID,
+                        ParticipantName = firstOtherMsg.SenderName,
+                        LastMessage = lastMsg.Message
+                    };
+                })
+                .ToList();
+
+            await Clients.Caller.SendAsync("LoadChatThreads", threads);
+        }
+
+        public async Task SendPrivateItemMessage(int itemId, int participantId, int senderId, string senderName, string message)
         {
             if (string.IsNullOrWhiteSpace(message)) return;
 
+            string roomKey = $"{itemId}_{participantId}";
             var chatMsg = new InAppChatMessage
             {
                 ItemID = itemId,
+                ParticipantID = participantId,
                 SenderID = senderId,
                 SenderName = senderName,
                 Message = message.Trim(),
                 SentAt = DateTime.UtcNow
             };
 
-            var list = ChatHistory.GetOrAdd(itemId, _ => new List<InAppChatMessage>());
+            var list = PrivateChats.GetOrAdd(roomKey, _ => new List<InAppChatMessage>());
             lock (list)
             {
                 list.Add(chatMsg);
             }
 
-            await Clients.Group($"item_chat_{itemId}").SendAsync("ReceiveItemMessage", chatMsg);
+            await Clients.Group($"item_chat_{roomKey}").SendAsync("ReceiveItemMessage", chatMsg);
         }
     }
 }

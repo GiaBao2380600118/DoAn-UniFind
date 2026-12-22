@@ -46,33 +46,71 @@ export const ItemDetailPage: React.FC = () => {
   const [chatInput, setChatInput] = useState('');
   const [chatOpen, setChatOpen] = useState(true);
   const [chatExpanded, setChatExpanded] = useState(false);
+  const [chatThreads, setChatThreads] = useState<{
+    participantID: number;
+    participantName: string;
+    lastMessage: string;
+  }[]>([]);
+  const [selectedParticipantId, setSelectedParticipantId] = useState<number | null>(null);
   const hubRef = useRef<signalR.HubConnection | null>(null);
 
+  const isItemOwner = !!(user && item && user.userID === item.userID);
+  const activeParticipantId = isItemOwner ? selectedParticipantId : user?.userID ?? null;
+
   useEffect(() => {
-    if (!id || !isAuthenticated) return;
+    if (!id || !isAuthenticated || !user || !item) return;
     const conn = new signalR.HubConnectionBuilder()
       .withUrl('http://localhost:5031/hubs/unifind')
       .withAutomaticReconnect()
       .build();
 
     conn.start()
-      .then(() => conn.invoke('JoinItemChat', Number(id)))
+      .then(() => {
+        if (user.userID === item.userID) {
+          conn.invoke('GetItemChatThreads', Number(id));
+        } else {
+          conn.invoke('JoinPrivateItemChat', Number(id), user.userID);
+        }
+      })
       .catch(() => { /* ignore */ });
 
+    conn.on('LoadChatThreads', (threads) => {
+      setChatThreads(threads || []);
+      if (threads && threads.length > 0 && !selectedParticipantId) {
+        setSelectedParticipantId(threads[0].participantID);
+        conn.invoke('JoinPrivateItemChat', Number(id), threads[0].participantID);
+      }
+    });
     conn.on('LoadChatHistory', (history) => setChatMessages(history || []));
-    conn.on('ReceiveItemMessage', (msg) => setChatMessages((prev) => [...prev, msg]));
+    conn.on('ReceiveItemMessage', (msg) => {
+      setChatMessages((prev) => [...prev, msg]);
+    });
 
     hubRef.current = conn;
     return () => {
       conn.stop().catch(() => { /* ignore */ });
     };
-  }, [id, isAuthenticated]);
+  }, [id, isAuthenticated, user?.userID, item?.userID]);
+
+  const handleSelectThread = async (participantId: number) => {
+    setSelectedParticipantId(participantId);
+    if (hubRef.current && id) {
+      await hubRef.current.invoke('JoinPrivateItemChat', Number(id), participantId);
+    }
+  };
 
   const handleSendChat = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!chatInput.trim() || !hubRef.current || !user) return;
+    if (!chatInput.trim() || !hubRef.current || !user || !activeParticipantId) return;
     try {
-      await hubRef.current.invoke('SendItemMessage', Number(id), user.userID, user.fullName, chatInput.trim());
+      await hubRef.current.invoke(
+        'SendPrivateItemMessage',
+        Number(id),
+        activeParticipantId,
+        user.userID,
+        user.fullName,
+        chatInput.trim()
+      );
       setChatInput('');
     } catch {
       alert('Không thể gửi tin nhắn lúc này.');
@@ -468,9 +506,32 @@ export const ItemDetailPage: React.FC = () => {
               </div>
 
               <div className="flex-1 overflow-y-auto bg-slate-50 p-3.5 space-y-2.5">
-                {chatMessages.length === 0 ? (
+                {isItemOwner && chatThreads.length > 0 && (
+                  <div className="flex gap-1.5 overflow-x-auto pb-2 border-b border-slate-200">
+                    {chatThreads.map((t) => (
+                      <button
+                        key={t.participantID}
+                        type="button"
+                        onClick={() => handleSelectThread(t.participantID)}
+                        className={`px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 transition ${
+                          selectedParticipantId === t.participantID
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-white border border-slate-200 text-slate-700 hover:bg-blue-50'
+                        }`}
+                      >
+                        {t.participantName}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {isItemOwner && !activeParticipantId ? (
                   <div className="h-full flex items-center justify-center text-center text-xs text-slate-400 px-4">
-                    Chưa có tin nhắn nào. Hãy nhắn tin để hẹn gặp trao trả mà không cần lộ SĐT!
+                    Chưa có ai nhắn tin riêng cho bạn về món đồ này.
+                  </div>
+                ) : chatMessages.length === 0 ? (
+                  <div className="h-full flex items-center justify-center text-center text-xs text-slate-400 px-4">
+                    Đoạn chat riêng tư 1-1. Chỉ bạn và {isItemOwner ? 'người này' : 'người đăng'} xem được!
                   </div>
                 ) : (
                   chatMessages.map((m, idx) => {
