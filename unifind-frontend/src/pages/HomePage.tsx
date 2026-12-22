@@ -67,20 +67,18 @@ export const HomePage: React.FC = () => {
   return (
     <div className="space-y-10 pb-16">
       {/* Hero Banner Section */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-indigo-700 to-purple-800 text-white px-6 py-12 md:py-20 shadow-xl">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent_50%)]" />
-        <div className="relative max-w-3xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-blue-100">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            Hệ thống Quản lý Đồ thất lạc Đại học Thông minh
+      <section className="relative overflow-hidden rounded-2xl bg-blue-800 text-white px-6 py-10 md:py-14 shadow-sm">
+        <div className="relative max-w-3xl mx-auto text-center space-y-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-medium text-blue-100">
+            Cổng Thông tin Đồ Thất lạc Sinh viên
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            Đừng lo lắng khi làm rơi đồ tại trường học
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
+            Tìm kiếm và trao trả đồ thất lạc trong khuôn viên trường
           </h1>
 
           <p className="text-sm sm:text-base text-blue-100 max-w-xl mx-auto font-normal">
-            UniFind kết nối trực tiếp sinh viên mất đồ và người nhặt được thông qua quy trình xác minh bảo mật, tập trung và minh bạch.
+            UniFind kết nối trực tiếp sinh viên mất đồ và người nhặt được thông qua quy trình xác minh rõ ràng, minh bạch.
           </p>
 
           {/* Quick Actions */}
@@ -123,22 +121,6 @@ export const HomePage: React.FC = () => {
               Tìm kiếm
             </button>
           </form>
-
-          {/* Premium Trust Badges */}
-          <div className="pt-4 grid grid-cols-3 gap-3 max-w-xl mx-auto text-xs text-blue-100/90">
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/15">
-              <div className="text-lg font-extrabold text-white">AI Smart Match</div>
-              <div className="text-[11px]">Tự động gợi ý khớp đồ</div>
-            </div>
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/15">
-              <div className="text-lg font-extrabold text-white">Bảo mật 2 lớp</div>
-              <div className="text-[11px]">Đối chiếu đặc điểm riêng</div>
-            </div>
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/15">
-              <div className="text-lg font-extrabold text-white">Minh bạch 100%</div>
-              <div className="text-[11px]">Biên bản bàn giao chuẩn</div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -147,8 +129,8 @@ export const HomePage: React.FC = () => {
         <section className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
-                🗺️ Bản đồ Khuôn viên Trường (Chọn khu vực để lọc nhanh)
+              <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                Bản đồ Khuôn viên Trường
               </h2>
               <p className="text-xs text-slate-500">
                 Nhấn vào từng tòa nhà / khu vực bên dưới để xem đồ vật bị mất hoặc nhặt được tại đó
@@ -345,8 +327,8 @@ export const HomePage: React.FC = () => {
         <section className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-3xl border border-amber-200/80 p-6 sm:p-8 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg sm:text-xl font-extrabold text-amber-950">
-                🏆 Bảng Vàng "Người Tốt Việc Tốt" (Campus Heroes)
+              <h2 className="text-lg sm:text-xl font-bold text-amber-950">
+                Bảng Vàng Trao Trả Tài Sản
               </h2>
               <p className="text-xs text-amber-800">
                 Vinh danh các sinh viên & giảng viên tích cực nhặt được và trao trả lại tài sản

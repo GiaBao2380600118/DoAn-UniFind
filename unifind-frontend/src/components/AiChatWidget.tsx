@@ -94,28 +94,27 @@ export const AiChatWidget: React.FC = () => {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="group flex items-center gap-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white px-4 py-3.5 rounded-full shadow-2xl shadow-indigo-500/30 transition transform hover:scale-105"
+          className="flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white px-4 py-3 rounded-full shadow-lg transition text-xs font-bold"
         >
-          <Bot className="w-6 h-6 animate-bounce" />
-          <span className="text-xs font-bold pr-1">ChatBox AI Match</span>
+          <Bot className="w-5 h-5" />
+          <span>Hỗ trợ tìm đồ</span>
         </button>
       )}
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="w-[350px] sm:w-[400px] h-[520px] bg-white rounded-3xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+        <div className="w-[350px] sm:w-[400px] h-[520px] bg-white rounded-2xl border border-slate-200 shadow-xl flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-violet-600 to-indigo-600 text-white px-4 py-3.5 flex items-center justify-between">
+          <div className="bg-slate-800 text-white px-4 py-3.5 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
                 <Bot className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-sm font-bold flex items-center gap-1">
-                  Trợ lý AI UniFind
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <div className="text-sm font-bold">
+                  Trợ lý UniFind
                 </div>
-                <div className="text-[10px] text-indigo-100">Tìm đồ & Gợi ý % Match tức thì</div>
+                <div className="text-[10px] text-slate-300">Hỗ trợ tìm kiếm & đối chiếu đồ vật</div>
               </div>
             </div>
             <button

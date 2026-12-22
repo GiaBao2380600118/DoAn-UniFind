@@ -223,10 +223,10 @@ export const CreateItemPage: React.FC = () => {
           ? 'bg-rose-50/70 border-rose-200'
           : 'bg-emerald-50/70 border-emerald-200'
       }`}>
-        <h1 className={`text-2xl sm:text-3xl font-extrabold ${
+        <h1 className={`text-2xl sm:text-3xl font-bold ${
           itemType === 'Lost' ? 'text-rose-900' : 'text-emerald-900'
         }`}>
-          {itemType === 'Lost' ? '🔍 Đăng tin Báo mất tài sản' : '🤝 Đăng tin Nhặt được tài sản'}
+          {itemType === 'Lost' ? 'Đăng tin Báo mất tài sản' : 'Đăng tin Nhặt được tài sản'}
         </h1>
         <p className={`text-xs sm:text-sm max-w-lg mx-auto ${
           itemType === 'Lost' ? 'text-rose-700' : 'text-emerald-700'
