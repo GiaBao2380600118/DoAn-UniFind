@@ -215,7 +215,7 @@ export const AiChatWidget: React.FC = () => {
             {loading && (
               <div className="flex items-center gap-2 text-xs text-slate-500">
                 <Loader2 className="w-4 h-4 animate-spin text-indigo-600" />
-                <span>AI đang quét dữ liệu & tính % Match...</span>
+                <span>Đang suy nghĩ và phân tích dữ liệu...</span>
               </div>
             )}
             <div ref={messagesEndRef} />

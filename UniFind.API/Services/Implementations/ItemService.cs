@@ -491,40 +491,15 @@ namespace UniFind.API.Services.Implementations
             var msg = request.Message.Trim();
             var lower = msg.ToLower();
 
-            // 1. FAQ / Quy trình / Hỗ trợ
-            if (lower.Contains("hotline") || lower.Contains("liên hệ trường") || lower.Contains("số điện thoại hỗ trợ"))
-            {
-                return new AiChatResponseDto
-                {
-                    Reply = "Bạn có thể liên hệ trực tiếp **Hotline hỗ trợ UniFind: 0905377495** hoặc đến trực tiếp **Phòng CTSV (Phòng 102 Tòa Hành Chính)** / **Quầy thủ thư Thư viện Tầng 1** để được hỗ trợ nhé!"
-                };
-            }
-
-            if (lower.Contains("quy trình") || lower.Contains("nhận lại đồ") || lower.Contains("cách lấy lại") || lower.Contains("làm sao để nhận"))
-            {
-                return new AiChatResponseDto
-                {
-                    Reply = "📋 **Quy trình nhận lại đồ tại UniFind gồm 3 bước:**\n1. Tìm bài đăng nhặt được khớp với đồ của bạn.\n2. Bấm **'Đây là đồ của tôi – Gửi yêu cầu nhận lại'** và nhập đặc điểm bí mật để đối chiếu.\n3. Sau khi người giữ đồ hoặc Staff duyệt, bạn mang thẻ sinh viên/CCCD đến nhận và ký biên bản bàn giao!"
-                };
-            }
-
-            if (lower.Contains("đăng tin") || lower.Contains("báo mất") || lower.Contains("nhặt được thì làm sao"))
-            {
-                return new AiChatResponseDto
-                {
-                    Reply = "📝 Bạn chỉ cần bấm nút **'+ Đăng tin mới'** trên thanh menu, chọn **'Tôi bị mất đồ'** hoặc **'Tôi nhặt được đồ'**, nhập mô tả (có thể dùng nút **AI Phân tích thuộc tính** cho nhanh) rồi gửi bài nhé!"
-                };
-            }
-
-            // 2. Tìm kiếm & Chấm điểm % Match
+            // 1. Tìm kiếm & Chấm điểm % Match trong CSDL trước để làm ngữ cảnh cho Gemini
             string? targetType = null;
             if (lower.Contains("nào bị mất") || lower.Contains("ai mất") || lower.Contains("đang mất") || lower.Contains("nhặt được") || lower.Contains("lượm được"))
             {
-                targetType = "Lost"; // Hỏi về đồ đang bị mất hoặc mình nhặt được -> tìm trong tin Lost
+                targetType = "Lost";
             }
             else if (lower.Contains("tôi bị mất") || lower.Contains("mình bị mất") || lower.Contains("em bị mất") || lower.Contains("làm rơi") || lower.Contains("để quên"))
             {
-                targetType = "Found"; // Mình bị mất -> tìm trong tin Found
+                targetType = "Found";
             }
 
             var analysis = await AnalyzeItemWithAiAsync(new AnalyzeItemRequestDto { Title = msg, Description = msg });
@@ -596,7 +571,7 @@ namespace UniFind.API.Services.Implementations
 
             var topMatches = matches.OrderByDescending(m => m.MatchScore).Take(4).ToList();
 
-            // Nếu đã cấu hình Gemini API Key trong appsettings.json -> Gọi Gemini thật để trả lời tự nhiên
+            // 2. Gọi Gemini API để suy nghĩ và trả lời mọi câu hỏi (kể cả câu hỏi ngoài lề hoặc mô tả phức tạp)
             var geminiKey = _configuration["GeminiSettings:ApiKey"];
             var geminiModel = _configuration["GeminiSettings:Model"] ?? "gemini-2.5-flash";
             if (!string.IsNullOrWhiteSpace(geminiKey))
@@ -605,9 +580,9 @@ namespace UniFind.API.Services.Implementations
                 {
                     var contextSummary = topMatches.Count > 0
                         ? string.Join("; ", topMatches.Select(m => $"[{m.ItemType}] {m.Title} ({m.MatchScore}% Match, {m.LocationName})"))
-                        : "Chưa có bài đăng nào khớp trong CSDL.";
+                        : "Không có bài đăng nào khớp trực tiếp trong CSDL.";
 
-                    var prompt = $"Bạn là Trợ lý UniFind hỗ trợ tìm đồ thất lạc trong trường đại học. Người dùng hỏi: \"{msg}\". Kết quả tìm trong CSDL: {contextSummary}. Hãy trả lời ngắn gọn, thân thiện bằng tiếng Việt (tối đa 3 câu).";
+                    var prompt = $"Bạn là Trợ lý thông minh của hệ thống UniFind (tìm kiếm & quản lý đồ thất lạc tại trường đại học, Hotline: 0905377495, Phòng CTSV 102, Quầy Thư viện Tầng 1). Hãy suy nghĩ kỹ trước khi trả lời câu hỏi sau của người dùng: \"{msg}\". Dữ liệu đồ vật khớp trong CSDL: {contextSummary}. Trả lời tự nhiên, lịch sự, chính xác bằng tiếng Việt (tối đa 4 câu).";
                     var url = $"https://generativelanguage.googleapis.com/v1beta/models/{geminiModel}:generateContent?key={geminiKey}";
                     var payload = new { contents = new[] { new { parts = new[] { new { text = prompt } } } } };
 
@@ -625,18 +600,35 @@ namespace UniFind.API.Services.Implementations
                 catch { /* Fallback về bộ máy local nếu lỗi mạng/key */ }
             }
 
+            // 3. Fallback local nếu chưa có Gemini Key hoặc lỗi mạng
+            if (lower.Contains("hotline") || lower.Contains("liên hệ trường") || lower.Contains("số điện thoại hỗ trợ"))
+            {
+                return new AiChatResponseDto
+                {
+                    Reply = "Bạn có thể liên hệ trực tiếp **Hotline hỗ trợ UniFind: 0905377495** hoặc đến **Phòng CTSV (Phòng 102)** / **Quầy thủ thư Thư viện Tầng 1** để được hỗ trợ nhé!"
+                };
+            }
+
+            if (lower.Contains("quy trình") || lower.Contains("nhận lại đồ") || lower.Contains("cách lấy lại"))
+            {
+                return new AiChatResponseDto
+                {
+                    Reply = "Quy trình nhận lại đồ tại UniFind gồm 3 bước: (1) Tìm bài đăng khớp -> (2) Gửi yêu cầu nhận lại kèm bằng chứng đối chiếu -> (3) Đến nhận và ký biên bản bàn giao."
+                };
+            }
+
             if (topMatches.Count > 0)
             {
                 return new AiChatResponseDto
                 {
-                    Reply = $"🤖 Tôi đã quét toàn bộ hệ thống và tìm thấy **{topMatches.Count} bài đăng phù hợp nhất** với mô tả của bạn! Bạn có thể bấm vào từng thẻ bên dưới để xem chi tiết và liên hệ ngay:",
+                    Reply = $"Tôi đã tìm thấy **{topMatches.Count} bài đăng phù hợp nhất** với mô tả của bạn. Bạn có thể bấm vào từng thẻ bên dưới để xem chi tiết và liên hệ ngay:",
                     Matches = topMatches
                 };
             }
 
             return new AiChatResponseDto
             {
-                Reply = "🤔 Hiện tại tôi chưa tìm thấy bài đăng nào trùng khớp hoàn toàn với mô tả của bạn trong hệ thống. Bạn hãy bấm **'+ Đăng tin mới'** để hệ thống lưu lại và tự động thông báo ngay khi có người đăng tin khớp nhé! (Hoặc gọi Hotline **0905377495** nếu cần hỗ trợ gấp)."
+                Reply = "Hiện tại tôi chưa tìm thấy bài đăng nào trùng khớp hoàn toàn trong hệ thống. Bạn hãy bấm **'+ Đăng tin mới'** để lưu lại thông tin hoặc gọi Hotline **0905377495** nếu cần hỗ trợ gấp nhé!"
             };
         }
 
