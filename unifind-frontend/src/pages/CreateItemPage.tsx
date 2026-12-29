@@ -148,6 +148,7 @@ export const CreateItemPage: React.FC = () => {
     formData.append('file', file);
 
     setUploadingImage(true);
+    setAnalyzing(true);
     try {
       const [uploadRes, dominantColor] = await Promise.all([
         api.post('/upload', formData, {
@@ -157,7 +158,7 @@ export const CreateItemPage: React.FC = () => {
       ]);
       setImageUrl(uploadRes.data.url);
 
-      // Gọi Vision AI tự động điền Tên đồ vật, Danh mục, Màu sắc
+      // 1. Gọi Vision AI tự động điền Tên đồ vật, Danh mục, Màu sắc
       const visionRes = await api.post('/items/analyze-image', {
         fileName: file.name,
         dominantColor,
@@ -167,6 +168,10 @@ export const CreateItemPage: React.FC = () => {
         detectedColor: visionRes.data.detectedColor,
         suggestedCategoryName: visionRes.data.suggestedCategoryName,
       });
+
+      const finalTitle = !title.trim() && visionRes.data.suggestedTitle ? visionRes.data.suggestedTitle : title;
+      const finalDesc = !description.trim() && visionRes.data.suggestedDescription ? visionRes.data.suggestedDescription : description;
+
       if (!title.trim() && visionRes.data.suggestedTitle) {
         setTitle(visionRes.data.suggestedTitle);
       }
@@ -176,10 +181,23 @@ export const CreateItemPage: React.FC = () => {
       if (visionRes.data.suggestedCategoryID) {
         setCategoryID(visionRes.data.suggestedCategoryID);
       }
+
+      // 2. Tự động chạy AI Phân tích thuộc tính để gợi ý từ khóa & cách mô tả công khai chuẩn
+      try {
+        const analyzeRes = await api.post('/items/analyze', {
+          title: finalTitle,
+          description: finalDesc,
+          itemType,
+        });
+        setAiAnalysis(analyzeRes.data);
+      } catch {
+        // ignore
+      }
     } catch (err: any) {
       alert(err.response?.data?.message || 'Không thể tải ảnh lên.');
     } finally {
       setUploadingImage(false);
+      setAnalyzing(false);
     }
   };
 
