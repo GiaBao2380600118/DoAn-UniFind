@@ -516,13 +516,18 @@ namespace UniFind.API.Services.Implementations
                 candidatesQuery = candidatesQuery.Where(i => i.ItemType == targetType);
             }
 
-            var candidates = await candidatesQuery.ToListAsync();
+            var candidates = await candidatesQuery.OrderByDescending(i => i.CreatedAt).ToListAsync();
             var matches = new List<AiChatMatchDto>();
+            bool isListAllQuery = lower.Contains("danh sách") || lower.Contains("tất cả") || lower.Contains("những đồ") || lower.Contains("có gì") || lower.Contains("bao nhiêu");
 
             foreach (var c in candidates)
             {
-                int score = 0;
+                int score = isListAllQuery ? 95 : 0;
                 var reasons = new List<string>();
+                if (isListAllQuery)
+                {
+                    reasons.Add(c.ItemType == "Lost" ? "Đồ đang mất" : "Đồ nhặt được");
+                }
 
                 if (analysis.SuggestedCategoryID.HasValue && c.CategoryID == analysis.SuggestedCategoryID.Value)
                 {
