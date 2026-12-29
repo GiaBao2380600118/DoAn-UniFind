@@ -578,7 +578,7 @@ namespace UniFind.API.Services.Implementations
 
             // 2. Gọi Gemini API để suy nghĩ và trả lời mọi câu hỏi (kể cả câu hỏi ngoài lề hoặc mô tả phức tạp)
             var geminiKey = _configuration["GeminiSettings:ApiKey"];
-            var geminiModel = _configuration["GeminiSettings:Model"] ?? "gemini-2.5-flash";
+            var geminiModel = _configuration["GeminiSettings:Model"] ?? "gemini-3.5-flash-lite";
             if (!string.IsNullOrWhiteSpace(geminiKey))
             {
                 try
