@@ -1,3 +1,5 @@
+using System.Net.Http.Json;
+using System.Text.Json;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using UniFind.API.Data;
@@ -13,12 +15,15 @@ namespace UniFind.API.Services.Implementations
         private readonly UniFindDbContext _context;
         private readonly IEmailService _emailService;
         private readonly IHubContext<UniFindHub> _hubContext;
+        private readonly IConfiguration _configuration;
+        private static readonly HttpClient _httpClient = new HttpClient();
 
-        public ItemService(UniFindDbContext context, IEmailService emailService, IHubContext<UniFindHub> hubContext)
+        public ItemService(UniFindDbContext context, IEmailService emailService, IHubContext<UniFindHub> hubContext, IConfiguration configuration)
         {
             _context = context;
             _emailService = emailService;
             _hubContext = hubContext;
+            _configuration = configuration;
         }
 
         public async Task<PagedResult<ItemDto>> GetItemsAsync(ItemFilterDto filter)
@@ -590,6 +595,35 @@ namespace UniFind.API.Services.Implementations
             }
 
             var topMatches = matches.OrderByDescending(m => m.MatchScore).Take(4).ToList();
+
+            // Nếu đã cấu hình Gemini API Key trong appsettings.json -> Gọi Gemini thật để trả lời tự nhiên
+            var geminiKey = _configuration["GeminiSettings:ApiKey"];
+            var geminiModel = _configuration["GeminiSettings:Model"] ?? "gemini-2.5-flash";
+            if (!string.IsNullOrWhiteSpace(geminiKey))
+            {
+                try
+                {
+                    var contextSummary = topMatches.Count > 0
+                        ? string.Join("; ", topMatches.Select(m => $"[{m.ItemType}] {m.Title} ({m.MatchScore}% Match, {m.LocationName})"))
+                        : "Chưa có bài đăng nào khớp trong CSDL.";
+
+                    var prompt = $"Bạn là Trợ lý UniFind hỗ trợ tìm đồ thất lạc trong trường đại học. Người dùng hỏi: \"{msg}\". Kết quả tìm trong CSDL: {contextSummary}. Hãy trả lời ngắn gọn, thân thiện bằng tiếng Việt (tối đa 3 câu).";
+                    var url = $"https://generativelanguage.googleapis.com/v1beta/models/{geminiModel}:generateContent?key={geminiKey}";
+                    var payload = new { contents = new[] { new { parts = new[] { new { text = prompt } } } } };
+
+                    var resp = await _httpClient.PostAsJsonAsync(url, payload);
+                    if (resp.IsSuccessStatusCode)
+                    {
+                        var json = await resp.Content.ReadFromJsonAsync<JsonElement>();
+                        var aiText = json.GetProperty("candidates")[0].GetProperty("content").GetProperty("parts")[0].GetProperty("text").GetString();
+                        if (!string.IsNullOrWhiteSpace(aiText))
+                        {
+                            return new AiChatResponseDto { Reply = aiText, Matches = topMatches };
+                        }
+                    }
+                }
+                catch { /* Fallback về bộ máy local nếu lỗi mạng/key */ }
+            }
 
             if (topMatches.Count > 0)
             {
