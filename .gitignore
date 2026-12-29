@@ -26,6 +26,7 @@ lerna-debug.log*
 .env.test.local
 .env.production.local
 *.log
+UniFind.API/appsettings.Development.json
 
 # OS
 .DS_Store
