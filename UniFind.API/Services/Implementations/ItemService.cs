@@ -518,13 +518,13 @@ namespace UniFind.API.Services.Implementations
 
             // 2. Tìm kiếm & Chấm điểm % Match
             string? targetType = null;
-            if (lower.Contains("mất") || lower.Contains("rơi") || lower.Contains("quên") || lower.Contains("tìm giúp"))
+            if (lower.Contains("nào bị mất") || lower.Contains("ai mất") || lower.Contains("đang mất") || lower.Contains("nhặt được") || lower.Contains("lượm được"))
             {
-                targetType = "Found"; // Người dùng bị mất -> tìm trong đồ nhặt được
+                targetType = "Lost"; // Hỏi về đồ đang bị mất hoặc mình nhặt được -> tìm trong tin Lost
             }
-            else if (lower.Contains("nhặt được") || lower.Contains("lượm được") || lower.Contains("ai mất"))
+            else if (lower.Contains("tôi bị mất") || lower.Contains("mình bị mất") || lower.Contains("em bị mất") || lower.Contains("làm rơi") || lower.Contains("để quên"))
             {
-                targetType = "Lost"; // Người dùng nhặt được -> tìm trong đồ bị mất
+                targetType = "Found"; // Mình bị mất -> tìm trong tin Found
             }
 
             var analysis = await AnalyzeItemWithAiAsync(new AnalyzeItemRequestDto { Title = msg, Description = msg });
