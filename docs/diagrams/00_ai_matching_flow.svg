@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="480.0" y="28" text-anchor="middle" font-family="Times New Roman, serif" font-size="15.5" font-weight="bold" fill="#0f172a">LUỒNG XỬ LÝ VISION AI, TRỢ LÝ GEMINI VÀ THUẬT TOÁN CHẤM ĐIỂM AUTO-MATCH</text>
+
+<rect x="20" y="48" width="920" height="145" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="36" y="70" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Luồng 1: Tự động phân tích hình ảnh khi đăng tin (Vision AI)</text>
+<rect x="36" y="86" width="175" height="86" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="123.5" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2563eb">1. Tải ảnh đồ vật</text>
+<text x="123.5" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">Người dùng chọn ảnh</text>
+<text x="123.5" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">đồ mất / nhặt được</text>
+<text x="123.5" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">(JPG, PNG, WebP)</text>
+<rect x="255" y="86" width="195" height="86" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="352.5" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#7c3aed">2. Vision AI phân tích</text>
+<text x="352.5" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">POST /api/items/analyze-image</text>
+<text x="352.5" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">Trích xuất: Loại đồ, Màu sắc,</text>
+<text x="352.5" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">Nhãn hiệu, Tình trạng</text>
+<rect x="494" y="86" width="195" height="86" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="591.5" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#059669">3. Gợi ý biểu mẫu chuẩn</text>
+<text x="591.5" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">Điền sẵn Tiêu đề, Danh mục,</text>
+<text x="591.5" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">Mô tả công khai chuẩn mực</text>
+<text x="591.5" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">(Che thông tin nhạy cảm)</text>
+<rect x="733" y="86" width="190" height="86" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="828.0" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#c2410c">4. Lưu &amp; Kích hoạt Match</text>
+<text x="828.0" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">Lưu bảng Items &amp; ItemImages</text>
+<text x="828.0" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">Tự động chạy sp_AutoMatchItems</text>
+<text x="828.0" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">và gợi ý ghép cặp</text>
+<line x1="211" y1="129" x2="255" y2="129" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="450" y1="129" x2="494" y2="129" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="689" y1="129" x2="733" y2="129" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="20" y="210" width="920" height="182" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="36" y="232" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f766e">Luồng 2: Đối chiếu đa tiêu chí (Hybrid Auto-Match) &amp; Trợ lý hội thoại Gemini</text>
+<rect x="36" y="248" width="215" height="126" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="143.5" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">Dữ liệu đầu vào (Input)</text>
+<text x="48" y="291" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">• Bài đăng Lost ↔ Found</text>
+<text x="48" y="307" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">• Câu hỏi ngôn ngữ tự nhiên</text>
+<text x="48" y="323" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">  của sinh viên tại Chat AI</text>
+<text x="48" y="339" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">• Ngữ cảnh CSDL bài đang mở</text>
+<text x="48" y="355" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">  (Status = Approved_Searching)</text>
+<rect x="295" y="248" width="350" height="126" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<text x="470" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">Bộ chấm điểm tương đồng (Thang 100%)</text>
+<text x="307" y="295" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">Cùng Danh mục (CategoryID)</text>
+<rect x="520" y="284" width="92" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="520" y="284" width="92.0" height="14" rx="3" fill="#2563eb"/>
+<text x="618" y="295" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#2563eb">40%</text>
+<text x="307" y="317" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">Cùng Địa điểm / Tòa nhà (LocationID)</text>
+<rect x="520" y="306" width="92" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="520" y="306" width="57.5" height="14" rx="3" fill="#059669"/>
+<text x="618" y="317" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#059669">25%</text>
+<text x="307" y="339" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">Độ khớp Từ khóa &amp; Màu sắc (LLM/NLP)</text>
+<rect x="520" y="328" width="92" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="520" y="328" width="46.0" height="14" rx="3" fill="#7c3aed"/>
+<text x="618" y="339" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#7c3aed">20%</text>
+<text x="307" y="361" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">Độ lệch Thời gian (LostFoundDate)</text>
+<rect x="520" y="350" width="92" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="520" y="350" width="34.5" height="14" rx="3" fill="#d97706"/>
+<text x="618" y="361" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#d97706">15%</text>
+<rect x="690" y="248" width="233" height="126" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="1.4"/>
+<text x="806.5" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#15803d">Kết quả &amp; Hành động</text>
+<text x="702" y="291" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">• Lưu bảng ItemMatches (MatchScore)</text>
+<text x="702" y="307" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">• Sắp xếp top bài khớp cao nhất</text>
+<text x="702" y="323" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">• Gemini trả lời tự nhiên + thẻ bài</text>
+<text x="702" y="339" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">• Đẩy thông báo SignalR &amp; SMTP</text>
+<text x="702" y="355" font-family="Arial, sans-serif" font-size="9.8" fill="#1e293b">• Mở liên kết xem &amp; gửi Claim</text>
+<line x1="251" y1="311" x2="295" y2="311" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="645" y1="311" x2="690" y2="311" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+</svg>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamond-empty" viewBox="0 0 12 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 6 1 L 11 5 L 6 9 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+<rect x="27" y="22" width="136" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="95" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Sinh viên</text>
+<text x="95" y="56" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#334155">(Người mất)</text>
+<line x1="95" y1="66" x2="95" y2="530" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="217" y="22" width="136" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="285" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Frontend</text>
+<text x="285" y="56" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#334155">(React + SignalR)</text>
+<line x1="285" y1="66" x2="285" y2="530" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="422" y="22" width="136" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="490" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">UniFind.API</text>
+<text x="490" y="56" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#334155">(Controllers &amp; Hub)</text>
+<line x1="490" y1="66" x2="490" y2="530" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="622" y="22" width="136" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="690" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">SQL Server</text>
+<text x="690" y="56" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#334155">(UniFindDB)</text>
+<line x1="690" y1="66" x2="690" y2="530" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="762" y="22" width="136" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="830" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Nhân viên /</text>
+<text x="830" y="56" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#334155">Người nhặt</text>
+<line x1="830" y1="66" x2="830" y2="530" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+<line x1="95" y1="105" x2="285" y2="105" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="69.1" y="88" width="241.8" height="14" fill="#ffffff"/>
+<text x="190.0" y="99" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">1. Mở bài Found &amp; nhập bằng chứng Claim</text>
+<line x1="285" y1="140" x2="490" y2="140" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="288.3" y="123" width="198.4" height="14" fill="#ffffff"/>
+<text x="387.5" y="134" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">2. POST /api/claims (Bearer JWT)</text>
+<line x1="490" y1="175" x2="690" y2="175" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="444.29999999999995" y="158" width="291.40000000000003" height="14" fill="#ffffff"/>
+<text x="590.0" y="169" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">3. INSERT Claims + UPDATE Item = VerifyingClaim</text>
+<line x1="690" y1="210" x2="490" y2="210" stroke="#1e40af" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="459.79999999999995" y="193" width="260.40000000000003" height="14" fill="#ffffff"/>
+<text x="590.0" y="204" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">4. Trả về ClaimID &amp; thông tin chủ bài đăng</text>
+<line x1="490" y1="245" x2="830" y2="245" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="526.7" y="228" width="266.6" height="14" fill="#ffffff"/>
+<text x="660.0" y="239" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">5. SignalR Push (NewClaim) + Gửi Email SMTP</text>
+<line x1="95" y1="295" x2="285" y2="295" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="87.7" y="278" width="204.6" height="14" fill="#ffffff"/>
+<text x="190.0" y="289" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">6. Mở ChatBox 11 nhắn tin hẹn gặp</text>
+<line x1="285" y1="330" x2="490" y2="330" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="248.0" y="313" width="279.0" height="14" fill="#ffffff"/>
+<text x="387.5" y="324" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">7. Invoke SendPrivateMessage(receiverId, msg)</text>
+<line x1="490" y1="365" x2="830" y2="365" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="505.0" y="348" width="310.0" height="14" fill="#ffffff"/>
+<text x="660.0" y="359" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">8. ReceivePrivateMessage (Bong bóng chat 0 độ trễ)</text>
+<line x1="830" y1="415" x2="490" y2="415" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="532.9" y="398" width="254.20000000000002" height="14" fill="#ffffff"/>
+<text x="660.0" y="409" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">9. PUT /api/claims/{id}/review (Approved)</text>
+<line x1="830" y1="450" x2="490" y2="450" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="514.3" y="433" width="291.40000000000003" height="14" fill="#ffffff"/>
+<text x="660.0" y="444" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">10. POST /api/claims/handover (Lập biên bản A4)</text>
+<line x1="490" y1="485" x2="690" y2="485" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="425.7" y="468" width="328.6" height="14" fill="#ffffff"/>
+<text x="590.0" y="479" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">11. INSERT HandoverRecords -&gt; Trigger đóng Lost/Found</text>
+<line x1="490" y1="518" x2="95" y2="518" stroke="#1e40af" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="171.6" y="501" width="241.8" height="14" fill="#ffffff"/>
+<text x="292.5" y="512" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#0f172a">12. Thông báo hoàn tất trao trả tài sản</text>
+</svg>

@@ -1,0 +1,487 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1390" viewBox="0 0 1120 1390">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="560.0" y="28" text-anchor="middle" font-family="Times New Roman, serif" font-size="20" font-weight="bold" fill="#0f172a">MÔ HÌNH THỰC THỂ KẾT HỢP (ERD) – CƠ SỞ DỮ LIỆU UNIFINDDB (14 BẢNG)</text>
+  <!-- Legend bar -->
+  <rect x="200" y="42" width="720" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="220" y="49" width="26" height="16" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="233" y="61" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#92400e">PK</text>
+  <text x="253" y="61" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Khóa chính (Primary Key)</text>
+
+  <rect x="420" y="49" width="26" height="16" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="433" y="61" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e40af">FK</text>
+  <text x="453" y="61" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Khóa ngoại (Foreign Key)</text>
+
+  <line x1="625" y1="57" x2="665" y2="57" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="673" y="61" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">Quan hệ 1 – N / 1 – 0..1 (Chuẩn 3NF)</text>
+
+<rect x="26" y="97" width="295" height="96" rx="5" fill="#e2e8f0"/>
+<rect x="24" y="95" width="295" height="96" rx="5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<rect x="24" y="95" width="295" height="28" rx="5" fill="#1e3a8a"/>
+<rect x="24" y="117" width="295" height="6" fill="#1e3a8a"/>
+<text x="171.5" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">1. Roles</text>
+<rect x="30" y="127" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="42" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="60" y="139" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">RoleID</text>
+<text x="311" y="139" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="26" y="145" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="159" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">RoleName (UQ)</text>
+<text x="311" y="159" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(50)</text>
+<text x="60" y="179" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Description</text>
+<text x="311" y="179" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(255)</text>
+<rect x="26" y="242" width="295" height="276" rx="5" fill="#e2e8f0"/>
+<rect x="24" y="240" width="295" height="276" rx="5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<rect x="24" y="240" width="295" height="28" rx="5" fill="#1e3a8a"/>
+<rect x="24" y="262" width="295" height="6" fill="#1e3a8a"/>
+<text x="171.5" y="259" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">2. Users</text>
+<rect x="30" y="272" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="42" y="283" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="60" y="284" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">UserID</text>
+<text x="311" y="284" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="26" y="290" width="291" height="20" fill="#f8fafc"/>
+<rect x="30" y="292" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="42" y="303" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="60" y="304" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">RoleID</text>
+<text x="311" y="304" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<text x="60" y="324" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">FullName</text>
+<text x="311" y="324" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(100)</text>
+<rect x="26" y="330" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="344" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Email (UQ)</text>
+<text x="311" y="344" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(150)</text>
+<text x="60" y="364" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">PasswordHash</text>
+<text x="311" y="364" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(255)</text>
+<rect x="26" y="370" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="384" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Phone</text>
+<text x="311" y="384" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(15)</text>
+<text x="60" y="404" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">StudentStaffId</text>
+<text x="311" y="404" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(50)</text>
+<rect x="26" y="410" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="424" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Department</text>
+<text x="311" y="424" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(150)</text>
+<text x="60" y="444" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">AvatarUrl</text>
+<text x="311" y="444" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(500)</text>
+<rect x="26" y="450" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="464" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ReputationScore</text>
+<text x="311" y="464" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<text x="60" y="484" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">IsActive</text>
+<text x="311" y="484" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">BIT</text>
+<rect x="26" y="490" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="504" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">CreatedAt / UpdatedAt</text>
+<text x="311" y="504" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<rect x="26" y="627" width="295" height="196" rx="5" fill="#e2e8f0"/>
+<rect x="24" y="625" width="295" height="196" rx="5" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+<rect x="24" y="625" width="295" height="28" rx="5" fill="#0369a1"/>
+<rect x="24" y="647" width="295" height="6" fill="#0369a1"/>
+<text x="171.5" y="644" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">11. Notifications</text>
+<rect x="30" y="657" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="42" y="668" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="60" y="669" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">NotificationID</text>
+<text x="311" y="669" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="26" y="675" width="291" height="20" fill="#f8fafc"/>
+<rect x="30" y="677" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="42" y="688" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="60" y="689" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">UserID</text>
+<text x="311" y="689" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<text x="60" y="709" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Title</text>
+<text x="311" y="709" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(200)</text>
+<rect x="26" y="715" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="729" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Message</text>
+<text x="311" y="729" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(1000)</text>
+<text x="60" y="749" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">LinkUrl</text>
+<text x="311" y="749" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(500)</text>
+<rect x="26" y="755" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="769" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Type (CHECK)</text>
+<text x="311" y="769" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(50)</text>
+<text x="60" y="789" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">IsRead</text>
+<text x="311" y="789" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">BIT</text>
+<rect x="26" y="795" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="809" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">CreatedAt</text>
+<text x="311" y="809" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<rect x="26" y="922" width="295" height="196" rx="5" fill="#e2e8f0"/>
+<rect x="24" y="920" width="295" height="196" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<rect x="24" y="920" width="295" height="28" rx="5" fill="#475569"/>
+<rect x="24" y="942" width="295" height="6" fill="#475569"/>
+<text x="171.5" y="939" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">14. AuditLogs</text>
+<rect x="30" y="952" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="42" y="963" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="60" y="964" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">LogID</text>
+<text x="311" y="964" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="26" y="970" width="291" height="20" fill="#f8fafc"/>
+<rect x="30" y="972" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="42" y="983" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="60" y="984" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">UserID (NULL)</text>
+<text x="311" y="984" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<text x="60" y="1004" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Action</text>
+<text x="311" y="1004" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(100)</text>
+<rect x="26" y="1010" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="1024" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">TableName</text>
+<text x="311" y="1024" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(50)</text>
+<text x="60" y="1044" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">RecordID</text>
+<text x="311" y="1044" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="26" y="1050" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="1064" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">IpAddress</text>
+<text x="311" y="1064" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(50)</text>
+<text x="60" y="1084" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">OldData / NewData</text>
+<text x="311" y="1084" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(MAX)</text>
+<rect x="26" y="1090" width="291" height="20" fill="#f8fafc"/>
+<text x="60" y="1104" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">CreatedAt</text>
+<text x="311" y="1104" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<rect x="387" y="97" width="165" height="136" rx="5" fill="#e2e8f0"/>
+<rect x="385" y="95" width="165" height="136" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="385" y="95" width="165" height="28" rx="5" fill="#0f766e"/>
+<rect x="385" y="117" width="165" height="6" fill="#0f766e"/>
+<text x="467.5" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">3. Categories</text>
+<rect x="391" y="127" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="403" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="421" y="139" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">CategoryID</text>
+<text x="542" y="139" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="387" y="145" width="161" height="20" fill="#f8fafc"/>
+<text x="421" y="159" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">CategoryName</text>
+<text x="542" y="159" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NV(100)</text>
+<text x="421" y="179" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Icon</text>
+<text x="542" y="179" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NV(100)</text>
+<rect x="387" y="185" width="161" height="20" fill="#f8fafc"/>
+<text x="421" y="199" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">RequireProof</text>
+<text x="542" y="199" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">BIT</text>
+<text x="421" y="219" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">IsActive</text>
+<text x="542" y="219" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">BIT</text>
+<rect x="562" y="97" width="165" height="136" rx="5" fill="#e2e8f0"/>
+<rect x="560" y="95" width="165" height="136" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="560" y="95" width="165" height="28" rx="5" fill="#0f766e"/>
+<rect x="560" y="117" width="165" height="6" fill="#0f766e"/>
+<text x="642.5" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">4. Locations</text>
+<rect x="566" y="127" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="578" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="596" y="139" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">LocationID</text>
+<text x="717" y="139" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="562" y="145" width="161" height="20" fill="#f8fafc"/>
+<text x="596" y="159" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Campus</text>
+<text x="717" y="159" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NV(100)</text>
+<text x="596" y="179" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Building</text>
+<text x="717" y="179" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NV(100)</text>
+<rect x="562" y="185" width="161" height="20" fill="#f8fafc"/>
+<text x="596" y="199" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">AreaName</text>
+<text x="717" y="199" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NV(150)</text>
+<text x="596" y="219" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">IsActive</text>
+<text x="717" y="219" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">BIT</text>
+<rect x="387" y="287" width="340" height="336" rx="5" fill="#e2e8f0"/>
+<rect x="385" y="285" width="340" height="336" rx="5" fill="#ffffff" stroke="#991b1b" stroke-width="1.6"/>
+<rect x="385" y="285" width="340" height="28" rx="5" fill="#991b1b"/>
+<rect x="385" y="307" width="340" height="6" fill="#991b1b"/>
+<text x="555.0" y="304" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">5. Items (Trung tâm Lost / Found)</text>
+<rect x="391" y="317" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="403" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="421" y="329" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">ItemID</text>
+<text x="717" y="329" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="387" y="335" width="336" height="20" fill="#f8fafc"/>
+<rect x="391" y="337" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="403" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="421" y="349" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">UserID</text>
+<text x="717" y="349" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="391" y="357" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="403" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="421" y="369" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">CategoryID</text>
+<text x="717" y="369" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="387" y="375" width="336" height="20" fill="#f8fafc"/>
+<rect x="391" y="377" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="403" y="388" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="421" y="389" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">LocationID</text>
+<text x="717" y="389" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="391" y="397" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="403" y="408" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="421" y="409" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">MatchedItemID (Self)</text>
+<text x="717" y="409" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT NULL</text>
+<rect x="387" y="415" width="336" height="20" fill="#f8fafc"/>
+<text x="421" y="429" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Title</text>
+<text x="717" y="429" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(200)</text>
+<text x="421" y="449" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Description</text>
+<text x="717" y="449" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(MAX)</text>
+<rect x="387" y="455" width="336" height="20" fill="#f8fafc"/>
+<text x="421" y="469" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">PrivateDescription</text>
+<text x="717" y="469" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(MAX)</text>
+<text x="421" y="489" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ItemType (Lost|Found)</text>
+<text x="717" y="489" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(20)</text>
+<rect x="387" y="495" width="336" height="20" fill="#f8fafc"/>
+<text x="421" y="509" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">LostFoundDate</text>
+<text x="717" y="509" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<text x="421" y="529" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Status (CHECK 7)</text>
+<text x="717" y="529" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(30)</text>
+<rect x="387" y="535" width="336" height="20" fill="#f8fafc"/>
+<text x="421" y="549" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">CustodyType (CHECK)</text>
+<text x="717" y="549" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(30)</text>
+<text x="421" y="569" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">CurrentStorageLocation</text>
+<text x="717" y="569" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(255)</text>
+<rect x="387" y="575" width="336" height="20" fill="#f8fafc"/>
+<text x="421" y="589" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ContactPreference</text>
+<text x="717" y="589" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(30)</text>
+<text x="421" y="609" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ViewCount / CreatedAt</text>
+<text x="717" y="609" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT / DT2</text>
+<rect x="387" y="727" width="340" height="216" rx="5" fill="#e2e8f0"/>
+<rect x="385" y="725" width="340" height="216" rx="5" fill="#ffffff" stroke="#9a3412" stroke-width="1.6"/>
+<rect x="385" y="725" width="340" height="28" rx="5" fill="#9a3412"/>
+<rect x="385" y="747" width="340" height="6" fill="#9a3412"/>
+<text x="555.0" y="744" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">8. Claims (Yêu cầu nhận đồ)</text>
+<rect x="391" y="757" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="403" y="768" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="421" y="769" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">ClaimID</text>
+<text x="717" y="769" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="387" y="775" width="336" height="20" fill="#f8fafc"/>
+<rect x="391" y="777" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="403" y="788" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="421" y="789" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">ItemID</text>
+<text x="717" y="789" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="391" y="797" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="403" y="808" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="421" y="809" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">UserID</text>
+<text x="717" y="809" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="387" y="815" width="336" height="20" fill="#f8fafc"/>
+<rect x="391" y="817" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="403" y="828" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="421" y="829" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">ReviewedBy</text>
+<text x="717" y="829" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT NULL</text>
+<text x="421" y="849" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ProofDescription</text>
+<text x="717" y="849" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(MAX)</text>
+<rect x="387" y="855" width="336" height="20" fill="#f8fafc"/>
+<text x="421" y="869" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ContactPhone</text>
+<text x="717" y="869" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(15)</text>
+<text x="421" y="889" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Status (CHECK / UQ)</text>
+<text x="717" y="889" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(30)</text>
+<rect x="387" y="895" width="336" height="20" fill="#f8fafc"/>
+<text x="421" y="909" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ReviewNote</text>
+<text x="717" y="909" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(500)</text>
+<text x="421" y="929" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ReviewedAt / CreatedAt</text>
+<text x="717" y="929" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<rect x="387" y="1022" width="340" height="136" rx="5" fill="#e2e8f0"/>
+<rect x="385" y="1020" width="340" height="136" rx="5" fill="#ffffff" stroke="#9a3412" stroke-width="1.6"/>
+<rect x="385" y="1020" width="340" height="28" rx="5" fill="#9a3412"/>
+<rect x="385" y="1042" width="340" height="6" fill="#9a3412"/>
+<text x="555.0" y="1039" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">9. ClaimProofImages</text>
+<rect x="391" y="1052" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="403" y="1063" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="421" y="1064" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">ProofImageID</text>
+<text x="717" y="1064" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="387" y="1070" width="336" height="20" fill="#f8fafc"/>
+<rect x="391" y="1072" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="403" y="1083" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="421" y="1084" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">ClaimID (CASCADE)</text>
+<text x="717" y="1084" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<text x="421" y="1104" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ImageUrl</text>
+<text x="717" y="1104" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(500)</text>
+<rect x="387" y="1110" width="336" height="20" fill="#f8fafc"/>
+<text x="421" y="1124" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Caption</text>
+<text x="717" y="1124" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(255)</text>
+<text x="421" y="1144" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">UploadedAt</text>
+<text x="717" y="1144" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<rect x="800" y="97" width="300" height="156" rx="5" fill="#e2e8f0"/>
+<rect x="798" y="95" width="300" height="156" rx="5" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+<rect x="798" y="95" width="300" height="28" rx="5" fill="#0369a1"/>
+<rect x="798" y="117" width="300" height="6" fill="#0369a1"/>
+<text x="948.0" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">6. ItemImages</text>
+<rect x="804" y="127" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="816" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="834" y="139" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">ImageID</text>
+<text x="1090" y="139" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="800" y="145" width="296" height="20" fill="#f8fafc"/>
+<rect x="804" y="147" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="159" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">ItemID (CASCADE)</text>
+<text x="1090" y="159" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<text x="834" y="179" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ImageUrl</text>
+<text x="1090" y="179" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(500)</text>
+<rect x="800" y="185" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="199" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">IsBlurredSensitive</text>
+<text x="1090" y="199" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">BIT</text>
+<text x="834" y="219" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">IsThumbnail</text>
+<text x="1090" y="219" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">BIT</text>
+<rect x="800" y="225" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="239" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">UploadedAt</text>
+<text x="1090" y="239" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<rect x="800" y="292" width="300" height="176" rx="5" fill="#e2e8f0"/>
+<rect x="798" y="290" width="300" height="176" rx="5" fill="#ffffff" stroke="#6b21a8" stroke-width="1.6"/>
+<rect x="798" y="290" width="300" height="28" rx="5" fill="#6b21a8"/>
+<rect x="798" y="312" width="300" height="6" fill="#6b21a8"/>
+<text x="948.0" y="309" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">7. ItemMatches (Auto-Match)</text>
+<rect x="804" y="322" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="816" y="333" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="834" y="334" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">MatchID</text>
+<text x="1090" y="334" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="800" y="340" width="296" height="20" fill="#f8fafc"/>
+<rect x="804" y="342" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="354" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">LostItemID</text>
+<text x="1090" y="354" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="804" y="362" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="373" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="374" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">FoundItemID</text>
+<text x="1090" y="374" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="800" y="380" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="394" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">MatchScore (0-100)</text>
+<text x="1090" y="394" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DECIMAL(5,2)</text>
+<text x="834" y="414" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">MatchReason</text>
+<text x="1090" y="414" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(500)</text>
+<rect x="800" y="420" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="434" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Status (CHECK)</text>
+<text x="1090" y="434" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(30)</text>
+<text x="834" y="454" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">CreatedAt / UpdatedAt</text>
+<text x="1090" y="454" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<rect x="800" y="517" width="300" height="176" rx="5" fill="#e2e8f0"/>
+<rect x="798" y="515" width="300" height="176" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<rect x="798" y="515" width="300" height="28" rx="5" fill="#475569"/>
+<rect x="798" y="537" width="300" height="6" fill="#475569"/>
+<text x="948.0" y="534" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">13. ItemStatusHistory</text>
+<rect x="804" y="547" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="816" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="834" y="559" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">HistoryID</text>
+<text x="1090" y="559" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="800" y="565" width="296" height="20" fill="#f8fafc"/>
+<rect x="804" y="567" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="578" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="579" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">ItemID (CASCADE)</text>
+<text x="1090" y="579" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="804" y="587" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="598" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="599" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">ChangedBy (NULL)</text>
+<text x="1090" y="599" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="800" y="605" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="619" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">OldStatus</text>
+<text x="1090" y="619" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(30)</text>
+<text x="834" y="639" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">NewStatus</text>
+<text x="1090" y="639" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(30)</text>
+<rect x="800" y="645" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="659" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Reason</text>
+<text x="1090" y="659" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(500)</text>
+<text x="834" y="679" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ChangedAt</text>
+<text x="1090" y="679" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<rect x="800" y="747" width="300" height="236" rx="5" fill="#e2e8f0"/>
+<rect x="798" y="745" width="300" height="236" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+<rect x="798" y="745" width="300" height="28" rx="5" fill="#15803d"/>
+<rect x="798" y="767" width="300" height="6" fill="#15803d"/>
+<text x="948.0" y="764" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">10. HandoverRecords (Biên bản)</text>
+<rect x="804" y="777" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="816" y="788" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="834" y="789" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">HandoverID</text>
+<text x="1090" y="789" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="800" y="795" width="296" height="20" fill="#f8fafc"/>
+<rect x="804" y="797" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="808" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="809" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">ClaimID (UQ 1:1)</text>
+<text x="1090" y="809" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="804" y="817" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="828" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="829" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">StaffID</text>
+<text x="1090" y="829" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="800" y="835" width="296" height="20" fill="#f8fafc"/>
+<rect x="804" y="837" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="848" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="849" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">ReceiverID</text>
+<text x="1090" y="849" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<text x="834" y="869" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">HandoverDate</text>
+<text x="1090" y="869" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<rect x="800" y="875" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="889" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">HandoverLocation</text>
+<text x="1090" y="889" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(200)</text>
+<text x="834" y="909" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">VerificationPhotoUrl</text>
+<text x="1090" y="909" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(500)</text>
+<rect x="800" y="915" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="929" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ReceiverSignatureHash</text>
+<text x="1090" y="929" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(255)</text>
+<text x="834" y="949" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Note / Confirmed</text>
+<text x="1090" y="949" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVAR / BIT</text>
+<rect x="800" y="955" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="969" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">CreatedAt</text>
+<text x="1090" y="969" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<rect x="800" y="1057" width="300" height="236" rx="5" fill="#e2e8f0"/>
+<rect x="798" y="1055" width="300" height="236" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.6"/>
+<rect x="798" y="1055" width="300" height="28" rx="5" fill="#b91c1c"/>
+<rect x="798" y="1077" width="300" height="6" fill="#b91c1c"/>
+<text x="948.0" y="1074" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">12. Reports (Báo cáo vi phạm)</text>
+<rect x="804" y="1087" width="24" height="15" rx="2.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+<text x="816" y="1098" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400e">PK</text>
+<text x="834" y="1099" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-decoration="underline" fill="#0f172a">ReportID</text>
+<text x="1090" y="1099" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="800" y="1105" width="296" height="20" fill="#f8fafc"/>
+<rect x="804" y="1107" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="1118" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="1119" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">ReporterID</text>
+<text x="1090" y="1119" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT</text>
+<rect x="804" y="1127" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="1138" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="1139" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">ItemID (XOR)</text>
+<text x="1090" y="1139" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT NULL</text>
+<rect x="800" y="1145" width="296" height="20" fill="#f8fafc"/>
+<rect x="804" y="1147" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="1158" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="1159" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">ClaimID (XOR)</text>
+<text x="1090" y="1159" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT NULL</text>
+<rect x="804" y="1167" width="24" height="15" rx="2.5" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
+<text x="816" y="1178" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">FK</text>
+<text x="834" y="1179" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">HandledBy</text>
+<text x="1090" y="1179" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">INT NULL</text>
+<rect x="800" y="1185" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="1199" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ReportCategory</text>
+<text x="1090" y="1199" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(50)</text>
+<text x="834" y="1219" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Reason</text>
+<text x="1090" y="1219" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(1000)</text>
+<rect x="800" y="1225" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="1239" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">Status (CHECK)</text>
+<text x="1090" y="1239" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">VARCHAR(30)</text>
+<text x="834" y="1259" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ResolutionNote</text>
+<text x="1090" y="1259" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">NVARCHAR(500)</text>
+<rect x="800" y="1265" width="296" height="20" fill="#f8fafc"/>
+<text x="834" y="1279" font-family="Arial, sans-serif" font-size="10.8" fill="#1e293b">ResolvedAt / CreatedAt</text>
+<text x="1090" y="1279" text-anchor="end" font-family="Consolas, monospace" font-size="9.8" fill="#475569">DATETIME2</text>
+<rect x="24" y="1195" width="701" height="125" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="40" y="1218" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Cơ chế tự động hóa &amp; toàn vẹn dữ liệu mức SQL Server (UniFindDB):</text>
+<text x="40" y="1240" font-family="Arial, sans-serif" font-size="10.2" fill="#334155">• Ràng buộc phân hóa Lost/Found (CK_Items_LostFound_CustodyLogic): Tin Lost mặc định NotApplicable; tin Found bắt buộc chọn nơi lưu giữ.</text>
+<text x="40" y="1259" font-family="Arial, sans-serif" font-size="10.2" fill="#334155">• Filtered Unique Indexes: UX_Claims_OnePendingPerUserItem &amp; UX_Reports_OnePendingPerUserItem ngăn gửi trùng lặp khi đang chờ xử lý.</text>
+<text x="40" y="1278" font-family="Arial, sans-serif" font-size="10.2" fill="#334155">• Triggers: TRG_Items_StatusAudit tự động lưu ItemStatusHistory; TRG_Handover_Complete tự động đóng đồng bộ bài Lost &amp; Found + cộng uy tín.</text>
+<text x="40" y="1297" font-family="Arial, sans-serif" font-size="10.2" fill="#334155">• Stored Procedure &amp; Views: sp_AutoMatchItems tự động chấm điểm ghép cặp vào ItemMatches; vw_ItemDetails &amp; vw_SystemDashboardStats.</text>
+<path d="M 171 191 L 171 240" fill="none" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="179" y="209" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">1</text>
+<text x="179" y="232" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">N</text>
+<path d="M 171 516 L 171 625" fill="none" stroke="#0369a1" stroke-width="1.6"/>
+<text x="179" y="534" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0369a1">1</text>
+<text x="179" y="617" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0369a1">N</text>
+<path d="M 24 490 L 10 490 L 10 990 L 24 990" fill="none" stroke="#475569" stroke-width="1.6"/>
+<text x="12" y="483" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#475569">1</text>
+<text x="12" y="983" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#475569">N</text>
+<path d="M 319 370 L 385 370" fill="none" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="326" y="363" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">1</text>
+<text x="369" y="363" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">N</text>
+<path d="M 319 450 L 348 450 L 348 800 L 385 800" fill="none" stroke="#9a3412" stroke-width="1.6"/>
+<text x="326" y="443" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9a3412">1</text>
+<text x="369" y="793" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9a3412">N</text>
+<path d="M 466 231 L 466 285" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+<text x="474" y="249" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">1</text>
+<text x="474" y="277" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">N</text>
+<path d="M 644 231 L 644 285" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+<text x="652" y="249" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">1</text>
+<text x="652" y="277" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">N</text>
+<path d="M 385 405 L 365 405 L 365 435 L 385 435" fill="none" stroke="#991b1b" stroke-width="1.5" stroke-dasharray="4,2"/>
+<text x="362" y="424" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#991b1b">Self</text>
+<path d="M 555 621 L 555 725" fill="none" stroke="#9a3412" stroke-width="1.6"/>
+<text x="563" y="639" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9a3412">1</text>
+<text x="563" y="717" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9a3412">N</text>
+<path d="M 555 941 L 555 1020" fill="none" stroke="#9a3412" stroke-width="1.6"/>
+<text x="563" y="959" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9a3412">1</text>
+<text x="563" y="1012" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9a3412">N</text>
+<path d="M 725 320 L 742 320 L 742 165 L 798 165" fill="none" stroke="#0369a1" stroke-width="1.6"/>
+<text x="730" y="313" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0369a1">1</text>
+<text x="782" y="158" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0369a1">N</text>
+<path d="M 725 390 L 798 390" fill="none" stroke="#6b21a8" stroke-width="1.6"/>
+<text x="732" y="383" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#6b21a8">1</text>
+<text x="782" y="383" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#6b21a8">N</text>
+<path d="M 725 565 L 756 565 L 756 595 L 798 595" fill="none" stroke="#475569" stroke-width="1.6"/>
+<text x="732" y="558" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#475569">1</text>
+<text x="782" y="588" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#475569">N</text>
+<path d="M 725 810 L 798 810" fill="none" stroke="#15803d" stroke-width="1.6"/>
+<text x="731" y="803" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#15803d">1</text>
+<text x="774" y="803" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#15803d">0..1</text>
+<path d="M 725 630 L 766 630 L 766 1110 L 798 1110" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="730" y="623" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">0..1</text>
+<text x="782" y="1103" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">N</text>
+<path d="M 725 900 L 748 900 L 748 1150 L 798 1150" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="728" y="893" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">0..1</text>
+<text x="782" y="1143" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">N</text>
+<text x="948" y="1352" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.2" font-style="italic" fill="#475569">* Các khóa ngoại StaffID, ReceiverID, ReviewedBy,</text>
+<text x="948" y="1368" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.2" font-style="italic" fill="#475569">ReporterID, HandledBy, ChangedBy đều tham chiếu Users(UserID)</text>
+</svg>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="290" viewBox="0 0 740 290">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamond-empty" viewBox="0 0 12 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 6 1 L 11 5 L 6 9 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+<rect x="165" y="18" width="555" height="254" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+<text x="442" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#1e3a8a">Use Case: Đăng ký &amp; Đăng nhập hệ thống</text>
+<g transform="translate(78,137)">
+<circle cx="0" cy="-26" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="-16" x2="0" y2="12" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="-16" y1="-6" x2="16" y2="-6" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="12" x2="-13" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="12" x2="13" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+<text x="0" y="48" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Sinh viên /</text>
+<text x="0" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Giảng viên</text>
+</g>
+<ellipse cx="310" cy="105" rx="95" ry="25" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="310" y="109" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Đăng nhập hệ thống</text>
+<ellipse cx="310" cy="195" rx="95" ry="25" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="310" y="199" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Đăng ký tài khoản mới</text>
+<ellipse cx="575" cy="105" rx="105" ry="25" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="575" y="102" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Cấp JWT Token &amp;</text>
+<text x="575" y="117" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Phân quyền RBAC</text>
+<ellipse cx="575" cy="195" rx="105" ry="25" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="575" y="192" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Kiểm tra Email trùng</text>
+<text x="575" y="207" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">&amp; Mã hóa BCrypt</text>
+<line x1="103" y1="137" x2="215" y2="105" stroke="#334155" stroke-width="1.3"/>
+<line x1="103" y1="137" x2="215" y2="195" stroke="#334155" stroke-width="1.3"/>
+<line x1="405" y1="105" x2="470" y2="105" stroke="#1e40af" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+<rect x="398.4" y="90.0" width="78.2" height="15" fill="#ffffff"/><text x="437.5" y="101.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-style="italic" fill="#1e40af">&lt;&lt;include&gt;&gt;</text>
+<line x1="405" y1="195" x2="470" y2="195" stroke="#1e40af" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+<rect x="398.4" y="180.0" width="78.2" height="15" fill="#ffffff"/><text x="437.5" y="191.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-style="italic" fill="#1e40af">&lt;&lt;include&gt;&gt;</text>
+</svg>

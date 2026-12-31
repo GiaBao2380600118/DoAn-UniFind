@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="740" viewBox="0 0 1040 740">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+<rect x="20" y="20" width="210" height="106" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="20" width="210" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+<line x1="20" y1="46" x2="230" y2="46" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="125.0" y="37" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Role</text>
+<text x="28" y="60" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ RoleID: int</text>
+<text x="28" y="75" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ RoleName: string</text>
+<text x="28" y="90" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Description: string</text>
+<line x1="20" y1="101" x2="230" y2="101" stroke="#94a3b8" stroke-width="1"/>
+<text x="28" y="115" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ GetPermissions(): List</text>
+<rect x="290" y="20" width="210" height="121" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="290" y="20" width="210" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+<line x1="290" y1="46" x2="500" y2="46" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="395.0" y="37" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Category</text>
+<text x="298" y="60" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ CategoryID: int</text>
+<text x="298" y="75" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ CategoryName: string</text>
+<text x="298" y="90" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ RequirePrivateProof: bool</text>
+<text x="298" y="105" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ IsActive: bool</text>
+<line x1="290" y1="116" x2="500" y2="116" stroke="#94a3b8" stroke-width="1"/>
+<text x="298" y="130" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ GetItems(): List</text>
+<rect x="545" y="20" width="210" height="121" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="545" y="20" width="210" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+<line x1="545" y1="46" x2="755" y2="46" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="650.0" y="37" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Location</text>
+<text x="553" y="60" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ LocationID: int</text>
+<text x="553" y="75" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Campus: string</text>
+<text x="553" y="90" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Building: string</text>
+<text x="553" y="105" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ AreaName: string</text>
+<line x1="545" y1="116" x2="755" y2="116" stroke="#94a3b8" stroke-width="1"/>
+<text x="553" y="130" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ GetItemsByArea(): List</text>
+<rect x="810" y="20" width="210" height="136" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="810" y="20" width="210" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+<line x1="810" y1="46" x2="1020" y2="46" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="915.0" y="37" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">ItemImage</text>
+<text x="818" y="60" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ImageID: int</text>
+<text x="818" y="75" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ItemID: int</text>
+<text x="818" y="90" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ImageUrl: string</text>
+<text x="818" y="105" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ IsBlurredSensitive: bool</text>
+<text x="818" y="120" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ IsThumbnail: bool</text>
+<line x1="810" y1="131" x2="1020" y2="131" stroke="#94a3b8" stroke-width="1"/>
+<text x="818" y="145" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ UploadImage(): bool</text>
+<rect x="20" y="215" width="210" height="196" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="215" width="210" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+<line x1="20" y1="241" x2="230" y2="241" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="125.0" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">User</text>
+<text x="28" y="255" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ UserID: int</text>
+<text x="28" y="270" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ FullName: string</text>
+<text x="28" y="285" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Email: string</text>
+<text x="28" y="300" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ PasswordHash: string</text>
+<text x="28" y="315" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ StudentStaffId: string</text>
+<text x="28" y="330" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ReputationScore: int</text>
+<text x="28" y="345" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ IsActive: bool</text>
+<line x1="20" y1="356" x2="230" y2="356" stroke="#94a3b8" stroke-width="1"/>
+<text x="28" y="370" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ Register(): bool</text>
+<text x="28" y="385" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ Login(): JWT</text>
+<text x="28" y="400" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ UpdateProfile(): bool</text>
+<rect x="310" y="200" width="250" height="256" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="310" y="200" width="250" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+<line x1="310" y1="226" x2="560" y2="226" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="435.0" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Item</text>
+<text x="318" y="240" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ItemID: int</text>
+<text x="318" y="255" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ UserID: int</text>
+<text x="318" y="270" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ CategoryID: int</text>
+<text x="318" y="285" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ LocationID: int</text>
+<text x="318" y="300" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ MatchedItemID: int?</text>
+<text x="318" y="315" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Title: string</text>
+<text x="318" y="330" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Description: string</text>
+<text x="318" y="345" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ PrivateDescription: string?</text>
+<text x="318" y="360" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ItemType: Lost | Found</text>
+<text x="318" y="375" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ CustodyType: string</text>
+<text x="318" y="390" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Status: string</text>
+<line x1="310" y1="401" x2="560" y2="401" stroke="#94a3b8" stroke-width="1"/>
+<text x="318" y="415" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ CreatePost(): int</text>
+<text x="318" y="430" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ AnalyzeWithAI(): AttrDTO</text>
+<text x="318" y="445" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ FindMatches(): List</text>
+<rect x="640" y="215" width="215" height="166" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="640" y="215" width="215" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+<line x1="640" y1="241" x2="855" y2="241" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="747.5" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">ItemMatch</text>
+<text x="648" y="255" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ MatchID: int</text>
+<text x="648" y="270" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ LostItemID: int</text>
+<text x="648" y="285" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ FoundItemID: int</text>
+<text x="648" y="300" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ MatchScore: decimal</text>
+<text x="648" y="315" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ MatchReason: string</text>
+<text x="648" y="330" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Status: string</text>
+<line x1="640" y1="341" x2="855" y2="341" stroke="#94a3b8" stroke-width="1"/>
+<text x="648" y="355" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ CalculateScore(): decimal</text>
+<text x="648" y="370" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ ConfirmMatch(): bool</text>
+<rect x="20" y="505" width="210" height="166" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="505" width="210" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+<line x1="20" y1="531" x2="230" y2="531" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="125.0" y="522" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Notification</text>
+<text x="28" y="545" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ NotificationID: int</text>
+<text x="28" y="560" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ UserID: int</text>
+<text x="28" y="575" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Title: string</text>
+<text x="28" y="590" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Message: string</text>
+<text x="28" y="605" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Type: string</text>
+<text x="28" y="620" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ IsRead: bool</text>
+<line x1="20" y1="631" x2="230" y2="631" stroke="#94a3b8" stroke-width="1"/>
+<text x="28" y="645" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ MarkAsRead(): void</text>
+<text x="28" y="660" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ PushSignalR(): Task</text>
+<rect x="290" y="505" width="225" height="181" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="290" y="505" width="225" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+<line x1="290" y1="531" x2="515" y2="531" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="402.5" y="522" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Claim</text>
+<text x="298" y="545" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ClaimID: int</text>
+<text x="298" y="560" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ItemID: int</text>
+<text x="298" y="575" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ UserID: int</text>
+<text x="298" y="590" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ProofDescription: string</text>
+<text x="298" y="605" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Status: string</text>
+<text x="298" y="620" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ReviewedBy: int?</text>
+<line x1="290" y1="631" x2="515" y2="631" stroke="#94a3b8" stroke-width="1"/>
+<text x="298" y="645" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ SubmitClaim(): int</text>
+<text x="298" y="660" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ Approve(): bool</text>
+<text x="298" y="675" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ Reject(): bool</text>
+<rect x="570" y="505" width="215" height="166" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="570" y="505" width="215" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+<line x1="570" y1="531" x2="785" y2="531" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="677.5" y="522" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">HandoverRecord</text>
+<text x="578" y="545" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ HandoverID: int</text>
+<text x="578" y="560" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ClaimID: int</text>
+<text x="578" y="575" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ StaffID: int</text>
+<text x="578" y="590" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ReceiverID: int</text>
+<text x="578" y="605" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ HandoverDate: DateTime</text>
+<text x="578" y="620" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ HandoverLocation: string</text>
+<line x1="570" y1="631" x2="785" y2="631" stroke="#94a3b8" stroke-width="1"/>
+<text x="578" y="645" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ CreateReceipt(): int</text>
+<text x="578" y="660" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ PrintA4(): PDF</text>
+<rect x="835" y="505" width="185" height="166" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="835" y="505" width="185" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+<line x1="835" y1="531" x2="1020" y2="531" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="927.5" y="522" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Report</text>
+<text x="843" y="545" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ReportID: int</text>
+<text x="843" y="560" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ReporterID: int</text>
+<text x="843" y="575" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ItemID: int?</text>
+<text x="843" y="590" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ClaimID: int?</text>
+<text x="843" y="605" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ ReportCategory: string</text>
+<text x="843" y="620" font-family="Arial, sans-serif" font-size="9.5" fill="#1e293b">+ Status: string</text>
+<line x1="835" y1="631" x2="1020" y2="631" stroke="#94a3b8" stroke-width="1"/>
+<text x="843" y="645" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ SubmitReport(): int</text>
+<text x="843" y="660" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">+ Resolve(): bool</text>
+<path d="M 125 126 L 125 215" fill="none" stroke="#334155" stroke-width="1.4"/>
+<text x="132" y="142" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">1</text>
+<text x="132" y="208" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">0..*</text>
+<path d="M 125 411 L 125 505" fill="none" stroke="#334155" stroke-width="1.4"/>
+<text x="132" y="427" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">1</text>
+<text x="132" y="498" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">0..*</text>
+<path d="M 230 305 L 310 305" fill="none" stroke="#334155" stroke-width="1.4"/>
+<text x="236" y="299" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">1</text>
+<text x="286" y="299" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">0..*</text>
+<path d="M 230 390 L 260 390 L 260 580 L 290 580" fill="none" stroke="#334155" stroke-width="1.4"/>
+<text x="236" y="384" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">1</text>
+<text x="266" y="574" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">0..*</text>
+<path d="M 395 141 L 395 200" fill="none" stroke="#334155" stroke-width="1.4"/>
+<text x="402" y="157" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">1</text>
+<text x="402" y="193" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">0..*</text>
+<path d="M 650 141 L 650 180 L 495 180 L 495 200" fill="none" stroke="#334155" stroke-width="1.4"/>
+<text x="657" y="156" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">1</text>
+<text x="502" y="195" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">0..*</text>
+<path d="M 560 225 L 595 225 L 595 166 L 915 166 L 915 156" fill="none" stroke="#0369a1" stroke-width="1.4"/>
+<text x="566" y="219" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0369a1">1</text>
+<text x="922" y="172" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0369a1">0..*</text>
+<path d="M 560 300 L 640 300" fill="none" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="566" y="294" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#7c3aed">1</text>
+<text x="615" y="294" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#7c3aed">0..*</text>
+<path d="M 410 456 L 410 505" fill="none" stroke="#334155" stroke-width="1.4"/>
+<text x="417" y="472" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">1</text>
+<text x="417" y="498" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">0..*</text>
+<path d="M 515 585 L 570 585" fill="none" stroke="#15803d" stroke-width="1.4"/>
+<text x="521" y="579" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#15803d">1</text>
+<text x="545" y="579" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#15803d">0..1</text>
+<path d="M 560 420 L 927 420 L 927 505" fill="none" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="566" y="414" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#b91c1c">0..1</text>
+<text x="934" y="498" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#b91c1c">0..*</text>
+<path d="M 402 686 L 402 720 L 927 720 L 927 671" fill="none" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="409" y="701" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#b91c1c">0..1</text>
+<text x="934" y="686" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#b91c1c">0..*</text>
+</svg>

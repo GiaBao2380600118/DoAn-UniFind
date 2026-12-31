@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 920 620">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamond-empty" viewBox="0 0 12 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 6 1 L 11 5 L 6 9 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+<rect x="175" y="25" width="570" height="570" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+<text x="460" y="50" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1e3a8a">HỆ THỐNG UNIFIND - TÌM KIẾM &amp; QUẢN LÝ ĐỒ THẤT LẠC</text>
+<g transform="translate(75,130)">
+<circle cx="0" cy="-26" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="-16" x2="0" y2="12" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="-16" y1="-6" x2="16" y2="-6" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="12" x2="-13" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="12" x2="13" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+<text x="0" y="48" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Khách vãng lai</text>
+<text x="0" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">(Guest)</text>
+</g>
+<g transform="translate(75,340)">
+<circle cx="0" cy="-26" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="-16" x2="0" y2="12" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="-16" y1="-6" x2="16" y2="-6" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="12" x2="-13" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="12" x2="13" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+<text x="0" y="48" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Sinh viên /</text>
+<text x="0" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Giảng viên (User)</text>
+</g>
+<g transform="translate(840,210)">
+<circle cx="0" cy="-26" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="-16" x2="0" y2="12" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="-16" y1="-6" x2="16" y2="-6" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="12" x2="-13" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="12" x2="13" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+<text x="0" y="48" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Nhân viên CTSV /</text>
+<text x="0" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Thủ thư (Staff)</text>
+</g>
+<g transform="translate(840,440)">
+<circle cx="0" cy="-26" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="-16" x2="0" y2="12" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="-16" y1="-6" x2="16" y2="-6" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="12" x2="-13" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="0" y1="12" x2="13" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+<text x="0" y="48" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Quản trị viên</text>
+<text x="0" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">(Admin)</text>
+</g>
+<ellipse cx="315" cy="105" rx="108" ry="24" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="315" y="102" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Xem, tìm kiếm &amp; lọc</text>
+<text x="315" y="117" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">bài đăng Lost/Found</text>
+<ellipse cx="315" cy="168" rx="108" ry="24" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="315" y="165" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Tra cứu Bản đồ</text>
+<text x="315" y="180" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">khuôn viên trường</text>
+<ellipse cx="315" cy="232" rx="108" ry="24" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="315" y="229" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Đăng ký / Đăng nhập</text>
+<text x="315" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">tài khoản (JWT)</text>
+<ellipse cx="315" cy="298" rx="112" ry="26" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="315" y="295" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Đăng tin Báo mất /</text>
+<text x="315" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Nhặt được đồ</text>
+<ellipse cx="585" cy="250" rx="112" ry="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="585" y="247" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Phân tích ảnh (Vision AI)</text>
+<text x="585" y="262" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">&amp; gợi ý mô tả</text>
+<ellipse cx="315" cy="366" rx="112" ry="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="315" y="363" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Hỏi đáp &amp; Tìm đồ với</text>
+<text x="315" y="378" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Trợ lý AI Gemini</text>
+<ellipse cx="315" cy="434" rx="112" ry="26" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="315" y="431" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Gửi yêu cầu nhận đồ</text>
+<text x="315" y="446" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">(Claim) &amp; Bằng chứng</text>
+<ellipse cx="315" cy="502" rx="112" ry="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="315" y="499" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Nhắn tin 1-1 Realtime</text>
+<text x="315" y="514" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">(ChatBox 11 - SignalR)</text>
+<ellipse cx="315" cy="560" rx="108" ry="22" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="315" y="564" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Báo cáo bài viết vi phạm</text>
+<ellipse cx="595" cy="120" rx="118" ry="26" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="595" y="117" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Duyệt Claim &amp; Đối chiếu</text>
+<text x="595" y="132" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">đặc điểm bí mật</text>
+<ellipse cx="595" cy="186" rx="118" ry="26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="595" y="183" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Lập &amp; In Biên bản</text>
+<text x="595" y="198" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">bàn giao tài sản A4</text>
+<ellipse cx="595" cy="325" rx="115" ry="24" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="595" y="322" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Nhận thông báo Realtime</text>
+<text x="595" y="337" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">&amp; Email SMTP tự động</text>
+<ellipse cx="595" cy="405" rx="115" ry="24" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="595" y="402" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Quản lý Người dùng</text>
+<text x="595" y="417" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">&amp; Phân quyền (RBAC)</text>
+<ellipse cx="595" cy="472" rx="115" ry="24" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="595" y="469" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Quản lý Danh mục,</text>
+<text x="595" y="484" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Địa điểm &amp; Vi phạm</text>
+<ellipse cx="595" cy="540" rx="115" ry="26" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="595" y="537" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">Thống kê Dashboard</text>
+<text x="595" y="552" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#0f172a">&amp; Xuất báo cáo CSV</text>
+<line x1="100" y1="130" x2="207" y2="105" stroke="#334155" stroke-width="1.3"/>
+<line x1="100" y1="130" x2="207" y2="168" stroke="#334155" stroke-width="1.3"/>
+<line x1="100" y1="130" x2="207" y2="232" stroke="#334155" stroke-width="1.3"/>
+<line x1="100" y1="340" x2="207" y2="105" stroke="#334155" stroke-width="1.3"/>
+<line x1="100" y1="340" x2="207" y2="168" stroke="#334155" stroke-width="1.3"/>
+<line x1="100" y1="340" x2="207" y2="232" stroke="#334155" stroke-width="1.3"/>
+<line x1="100" y1="340" x2="203" y2="298" stroke="#334155" stroke-width="1.3"/>
+<line x1="100" y1="340" x2="203" y2="366" stroke="#334155" stroke-width="1.3"/>
+<line x1="100" y1="340" x2="203" y2="434" stroke="#334155" stroke-width="1.3"/>
+<line x1="100" y1="340" x2="203" y2="502" stroke="#334155" stroke-width="1.3"/>
+<line x1="100" y1="340" x2="207" y2="560" stroke="#334155" stroke-width="1.3"/>
+<line x1="815" y1="210" x2="713" y2="120" stroke="#334155" stroke-width="1.3"/>
+<line x1="815" y1="210" x2="713" y2="186" stroke="#334155" stroke-width="1.3"/>
+<line x1="815" y1="210" x2="710" y2="325" stroke="#334155" stroke-width="1.3"/>
+<line x1="815" y1="210" x2="710" y2="540" stroke="#334155" stroke-width="1.3"/>
+<line x1="815" y1="440" x2="713" y2="120" stroke="#334155" stroke-width="1.3"/>
+<line x1="815" y1="440" x2="713" y2="186" stroke="#334155" stroke-width="1.3"/>
+<line x1="815" y1="440" x2="710" y2="405" stroke="#334155" stroke-width="1.3"/>
+<line x1="815" y1="440" x2="710" y2="472" stroke="#334155" stroke-width="1.3"/>
+<line x1="815" y1="440" x2="710" y2="540" stroke="#334155" stroke-width="1.3"/>
+<line x1="427" y1="292" x2="473" y2="255" stroke="#1e40af" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+<rect x="416.0" y="257" width="72.0" height="15" fill="#ffffff"/><text x="452" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-style="italic" fill="#1e40af">&lt;&lt;extend&gt;&gt;</text>
+<line x1="595" y1="146" x2="595" y2="160" stroke="#1e40af" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+<rect x="602.9" y="145" width="78.2" height="15" fill="#ffffff"/><text x="642" y="156" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-style="italic" fill="#1e40af">&lt;&lt;include&gt;&gt;</text>
+<line x1="427" y1="430" x2="495" y2="338" stroke="#1e40af" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+<rect x="430.9" y="374" width="78.2" height="15" fill="#ffffff"/><text x="470" y="385" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-style="italic" fill="#1e40af">&lt;&lt;include&gt;&gt;</text>
+</svg>
